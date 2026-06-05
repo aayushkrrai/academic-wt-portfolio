@@ -1,0 +1,43 @@
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #f8f9fa;
+    color: #495057;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #0d6efd, #0dcaf0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-section {
+    background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+.blog-post {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    border-radius: 12px;
+}
+
+.blog-post:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08) !important;
+}
+
+.blog-post img, .blog-post .ratio {
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.hover-primary:hover {
+    color: #0d6efd !important;
+}
+
+/* Custom badge layout */
+.tracking-wider {
+    letter-spacing: 0.08em;
+}
+
+.fw-extrabold {
+    font-weight: 800;
+}

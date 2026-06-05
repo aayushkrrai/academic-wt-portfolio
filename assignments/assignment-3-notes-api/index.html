@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog / Notes REST API Simulator | Assignment 3</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --bg-base: #0a0f1d;
+            --bg-card: rgba(17, 25, 40, 0.75);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --primary: #06b6d4;
+            --primary-glow: rgba(6, 182, 212, 0.15);
+            --purple: #a855f7;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --font-main: 'Outfit', sans-serif;
+            --font-code: 'Fira Code', monospace;
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        .back-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #22d3ee;
+            transform: translateX(-2px);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tech-badge {
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .desc-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: -0.5rem;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            flex: 1;
+        }
+
+        @media (max-width: 850px) {
+            .grid-2col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #fff;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        input, textarea {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.7rem;
+            color: #fff;
+            font-family: var(--font-main);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-glow);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 1.25rem;
+            font-weight: 600;
+            font-family: var(--font-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            background: #22d3ee;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--text-muted);
+            box-shadow: none;
+        }
+
+        .notes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-height: 280px;
+            overflow-y: auto;
+            padding-right: 0.25rem;
+        }
+
+        .notes-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .notes-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .note-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .note-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(6, 182, 212, 0.2);
+        }
+
+        .note-info {
+            flex: 1;
+        }
+
+        .note-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #fff;
+            margin-bottom: 0.2rem;
+        }
+
+        .note-content {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .note-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.25rem;
+            font-size: 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .action-btn:hover {
+            color: #fff;
+        }
+
+        .action-btn.delete:hover {
+            color: #f43f5e;
+        }
+
+        .action-btn.edit:hover {
+            color: var(--primary);
+        }
+
+        /* Console Panels */
+        .terminal {
+            background: #02040a;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            font-family: var(--font-code);
+            font-size: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+        }
+
+        .terminal-head {
+            background: #0d1117;
+            padding: 0.5rem 1rem;
+            border-bottom: 1px solid #1f2937;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 0.35rem;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #f43f5e; }
+        .dot-yellow { background: #eab308; }
+        .dot-green { background: #22c55e; }
+
+        .terminal-title {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .terminal-body {
+            padding: 1rem;
+            height: 180px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .log-info { color: #38bdf8; }
+        .log-success { color: #4ade80; }
+        .log-warn { color: #facc15; }
+        .log-error { color: #f87171; }
+        .log-http { color: #a78bfa; }
+
+        .http-client-box {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            font-size: 0.8rem;
+        }
+
+        .http-grid {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 0.5rem;
+            background: rgba(0,0,0,0.2);
+            padding: 0.6rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .http-label {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .http-val {
+            color: #fff;
+            font-family: var(--font-code);
+            font-size: 0.75rem;
+            word-break: break-all;
+        }
+
+        .payload-pre {
+            background: #02040a;
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 0.6rem;
+            border-radius: 6px;
+            color: #38bdf8;
+            font-family: var(--font-code);
+            font-size: 0.7rem;
+            overflow-x: auto;
+            max-height: 110px;
+        }
+
+        .empty-notes {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 2rem 0;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div>
+                <a href="/index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Main Portfolio</a>
+                <h1 style="margin-top: 0.5rem;">Blog / Notes REST API Simulator</h1>
+                <p class="desc-text" style="margin-top: 0.25rem;">A client-side tester simulating the Node.js Express.js API routes and middleware logs.</p>
+            </div>
+            <span class="tech-badge"><i class="fa-brands fa-node-js"></i> Express API Simulator</span>
+        </header>
+
+        <div class="grid-2col">
+            <!-- Left Card: Interactive Interface -->
+            <div class="card">
+                <h3><i class="fa-solid fa-pen-to-square" style="color: var(--primary);"></i> Manage Notes</h3>
+                
+                <form id="note-form" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <input type="hidden" id="note-id" value="">
+                    
+                    <div class="form-group">
+                        <label for="note-title">Note Title</label>
+                        <input type="text" id="note-title" placeholder="Enter note title..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="note-content">Note Content</label>
+                        <textarea id="note-content" rows="3" placeholder="Enter note details..." required></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button type="submit" class="btn" id="submit-btn" style="flex: 1;">
+                            <i class="fa-solid fa-plus"></i> Create Note
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="cancel-btn" style="display: none;">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+
+                <h3 style="margin-top: 0.5rem;"><i class="fa-solid fa-list-check" style="color: var(--primary);"></i> In-Memory Dataset</h3>
+                <div class="notes-list" id="notes-container">
+                    <!-- Dynamic Notes -->
+                </div>
+            </div>
+
+            <!-- Right Card: Dev console & HTTP debugger -->
+            <div class="card" style="gap: 1rem;">
+                <h3><i class="fa-solid fa-terminal" style="color: var(--purple);"></i> Node.js Express Server Log</h3>
+                
+                <div class="terminal">
+                    <div class="terminal-head">
+                        <div class="terminal-dots">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                        </div>
+                        <span class="terminal-title">express-dev-server (localhost:5000)</span>
+                    </div>
+                    <div class="terminal-body" id="console-logs">
+                        <p class="log-info">[info] Initializing Express Notes REST API server...</p>
+                        <p class="log-success">[success] Express REST API running on http://localhost:5000</p>
+                    </div>
+                </div>
+
+                <h3><i class="fa-solid fa-network-wired" style="color: var(--primary);"></i> HTTP Request & Response Monitor</h3>
+                <div class="http-client-box">
+                    <div class="http-grid">
+                        <span class="http-label">Request</span>
+                        <span class="http-val" id="http-req-line">--</span>
+                        <span class="http-label">Headers</span>
+                        <span class="http-val" id="http-req-headers">--</span>
+                    </div>
+                    <div class="http-label">Request Payload:</div>
+                    <pre class="payload-pre" id="http-req-body">null</pre>
+
+                    <div class="http-grid">
+                        <span class="http-label">Response</span>
+                        <span class="http-val" id="http-res-status">--</span>
+                    </div>
+                    <div class="http-label">Response Payload:</div>
+                    <pre class="payload-pre" id="http-res-body" style="color: #4ade80;">null</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // In-memory data store mimicking the server.js array
+        let notes = [
+            { id: 1, title: 'HTML Layouts', content: 'Bootstrap grid system uses containers, rows, and cols.' },
+            { id: 2, title: 'JavaScript DOM', content: 'Use document.querySelector to fetch dynamic web page nodes.' }
+        ];
+
+        const notesContainer = document.getElementById('notes-container');
+        const noteForm = document.getElementById('note-form');
+        const noteIdInput = document.getElementById('note-id');
+        const noteTitleInput = document.getElementById('note-title');
+        const noteContentInput = document.getElementById('note-content');
+        const submitBtn = document.getElementById('submit-btn');
+        const cancelBtn = document.getElementById('cancel-btn');
+        const consoleLogs = document.getElementById('console-logs');
+
+        const httpReqLine = document.getElementById('http-req-line');
+        const httpReqHeaders = document.getElementById('http-req-headers');
+        const httpReqBody = document.getElementById('http-req-body');
+        const httpResStatus = document.getElementById('http-res-status');
+        const httpResBody = document.getElementById('http-res-body');
+
+        // Render notes to UI
+        function renderNotes() {
+            if (notes.length === 0) {
+                notesContainer.innerHTML = '<div class="empty-notes"><i class="fa-regular fa-folder-open fa-2x" style="margin-bottom: 0.5rem; display: block;"></i> No notes in memory. Create one above!</div>';
+                return;
+            }
+
+            notesContainer.innerHTML = '';
+            notes.forEach(note => {
+                const item = document.createElement('div');
+                item.className = 'note-card';
+                item.innerHTML = `
+                    <div class="note-info">
+                        <div class="note-title">${escapeHTML(note.title)}</div>
+                        <div class="note-content">${escapeHTML(note.content)}</div>
+                    </div>
+                    <div class="note-actions">
+                        <button class="action-btn edit" onclick="editNote(${note.id})" title="Edit Note"><i class="fa-solid fa-pen"></i></button>
+                        <button class="action-btn delete" onclick="deleteNote(${note.id})" title="Delete Note"><i class="fa-regular fa-trash-can"></i></button>
+                    </div>
+                `;
+                notesContainer.appendChild(item);
+            });
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        // Helper to output to server terminal log
+        function addServerLog(type, message) {
+            const timestamp = new Date().toISOString().split('T')[1].substring(0, 8);
+            const p = document.createElement('p');
+            p.className = `log-${type}`;
+            p.innerHTML = `[${timestamp}] ${message}`;
+            consoleLogs.appendChild(p);
+            consoleLogs.scrollTop = consoleLogs.scrollHeight;
+        }
+
+        // Helper to update HTTP Monitor
+        function updateHttpMonitor(method, url, reqHeaders, reqPayload, resStatus, resPayload) {
+            httpReqLine.innerHTML = `<strong style="color: ${getMethodColor(method)};">${method}</strong> ${url}`;
+            httpReqHeaders.textContent = JSON.stringify(reqHeaders, null, 2);
+            httpReqBody.textContent = reqPayload ? JSON.stringify(reqPayload, null, 2) : 'null';
+            
+            const isSuccess = resStatus.startsWith('2');
+            httpResStatus.innerHTML = `<span style="color: ${isSuccess ? '#4ade80' : '#f87171'}; font-weight: bold;">${resStatus}</span>`;
+            httpResBody.style.color = isSuccess ? '#4ade80' : '#f87171';
+            httpResBody.textContent = JSON.stringify(resPayload, null, 2);
+        }
+
+        function getMethodColor(method) {
+            switch(method) {
+                case 'GET': return '#60a5fa';
+                case 'POST': return '#34d399';
+                case 'PUT': return '#fbbf24';
+                case 'DELETE': return '#f87171';
+                default: return '#fff';
+            }
+        }
+
+        // Simulate API endpoints
+        // GET: Fetch notes
+        function apiGetNotes() {
+            updateHttpMonitor('GET', '/api/notes', { 'Accept': 'application/json' }, null, '200 OK', notes);
+            addServerLog('http', `GET request to /api/notes &rarr; <span class="log-success">200 OK</span>`);
+        }
+
+        // POST: Create note
+        function apiCreateNote(title, content) {
+            const reqData = { title, content };
+            
+            // Validate (simulating the express middleware)
+            if (!title || !content) {
+                updateHttpMonitor('POST', '/api/notes', { 'Content-Type': 'application/json' }, reqData, '400 Bad Request', { error: 'Title and Content fields are required' });
+                addServerLog('warn', `POST request to /api/notes &rarr; <span class="log-error">400 Bad Request</span> (Validation failed)`);
+                return false;
+            }
+
+            const newNote = {
+                id: notes.length > 0 ? Math.max(...notes.map(n => n.id)) + 1 : 1,
+                title,
+                content
+            };
+            notes.push(newNote);
+            
+            updateHttpMonitor('POST', '/api/notes', { 'Content-Type': 'application/json' }, reqData, '201 Created', newNote);
+            addServerLog('http', `POST request to /api/notes &rarr; <span class="log-success">201 Created</span>`);
+            addServerLog('success', `Inserted note ID ${newNote.id}: "${newNote.title}"`);
+            
+            renderNotes();
+            return true;
+        }
+
+        // PUT: Update note
+        function apiUpdateNote(id, title, content) {
+            const reqData = { title, content };
+
+            // Validate
+            if (!title || !content) {
+                updateHttpMonitor('PUT', `/api/notes/${id}`, { 'Content-Type': 'application/json' }, reqData, '400 Bad Request', { error: 'Title and Content fields are required' });
+                addServerLog('warn', `PUT request to /api/notes/${id} &rarr; <span class="log-error">400 Bad Request</span> (Validation failed)`);
+                return false;
+            }
+
+            const noteIndex = notes.findIndex(n => n.id === id);
+            if (noteIndex === -1) {
+                updateHttpMonitor('PUT', `/api/notes/${id}`, { 'Content-Type': 'application/json' }, reqData, '404 Not Found', { error: `Note with id ${id} not found` });
+                addServerLog('warn', `PUT request to /api/notes/${id} &rarr; <span class="log-error">404 Not Found</span>`);
+                return false;
+            }
+
+            notes[noteIndex] = { id, title, content };
+            
+            updateHttpMonitor('PUT', `/api/notes/${id}`, { 'Content-Type': 'application/json' }, reqData, '200 OK', notes[noteIndex]);
+            addServerLog('http', `PUT request to /api/notes/${id} &rarr; <span class="log-success">200 OK</span>`);
+            addServerLog('success', `Updated note ID ${id}: "${title}"`);
+
+            renderNotes();
+            return true;
+        }
+
+        // DELETE: Delete note
+        function apiDeleteNote(id) {
+            const exists = notes.some(n => n.id === id);
+            if (!exists) {
+                updateHttpMonitor('DELETE', `/api/notes/${id}`, {}, null, '404 Not Found', { error: `Note with id ${id} not found` });
+                addServerLog('warn', `DELETE request to /api/notes/${id} &rarr; <span class="log-error">404 Not Found</span>`);
+                return;
+            }
+
+            notes = notes.filter(n => n.id !== id);
+            
+            updateHttpMonitor('DELETE', `/api/notes/${id}`, {}, null, '200 OK', { message: `Note with id ${id} has been deleted successfully` });
+            addServerLog('http', `DELETE request to /api/notes/${id} &rarr; <span class="log-success">200 OK</span>`);
+            addServerLog('success', `Deleted note ID ${id}`);
+
+            renderNotes();
+        }
+
+        // Form Submit handler
+        noteForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = noteIdInput.value ? parseInt(noteIdInput.value) : null;
+            const title = noteTitleInput.value.trim();
+            const content = noteContentInput.value.trim();
+
+            if (id) {
+                // Update mode
+                if (apiUpdateNote(id, title, content)) {
+                    resetForm();
+                }
+            } else {
+                // Create mode
+                if (apiCreateNote(title, content)) {
+                    resetForm();
+                }
+            }
+        });
+
+        function editNote(id) {
+            const note = notes.find(n => n.id === id);
+            if (note) {
+                noteIdInput.value = note.id;
+                noteTitleInput.value = note.title;
+                noteContentInput.value = note.content;
+                submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Update Note';
+                cancelBtn.style.display = 'block';
+                noteTitleInput.focus();
+                
+                // Print a simulator log
+                addServerLog('info', `Selected note ID ${id} for client-side editing...`);
+            }
+        }
+
+        function deleteNote(id) {
+            if (confirm("Are you sure you want to delete this note from the mock dataset?")) {
+                apiDeleteNote(id);
+                if (noteIdInput.value === id.toString()) {
+                    resetForm();
+                }
+            }
+        }
+
+        cancelBtn.addEventListener('click', resetForm);
+
+        function resetForm() {
+            noteIdInput.value = '';
+            noteTitleInput.value = '';
+            noteContentInput.value = '';
+            submitBtn.innerHTML = '<i class="fa-solid fa-plus"></i> Create Note';
+            cancelBtn.style.display = 'none';
+        }
+
+        // Initial setup
+        renderNotes();
+        setTimeout(apiGetNotes, 800);
+    </script>
+</body>
+</html>

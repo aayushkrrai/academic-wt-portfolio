@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERN Stack CRUD Application Simulator | Assignment 5</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --bg-base: #080c16;
+            --bg-card: rgba(15, 23, 42, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --primary: #06b6d4;
+            --primary-glow: rgba(6, 182, 212, 0.15);
+            --green: #10b981;
+            --green-glow: rgba(16, 185, 129, 0.15);
+            --purple: #a855f7;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --font-main: 'Outfit', sans-serif;
+            --font-code: 'Fira Code', monospace;
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .back-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #22d3ee;
+            transform: translateX(-2px);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tech-badge {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--green);
+            color: var(--green);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .desc-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: -0.5rem;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            flex: 1;
+        }
+
+        @media (max-width: 850px) {
+            .grid-2col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #fff;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 0.5rem;
+        }
+
+        /* React Client Layout */
+        .auth-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem 0;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        input {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.75rem;
+            color: #fff;
+            font-family: var(--font-main);
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-glow);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            background: #22d3ee;
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.25);
+        }
+
+        .auth-toggle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 0.25rem;
+            font-family: var(--font-main);
+        }
+
+        .toggle-btn:hover {
+            text-decoration: underline;
+        }
+
+        /* Dashboard Logged In */
+        .user-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+        }
+
+        .btn-logout {
+            background: transparent;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            color: #f43f5e;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: var(--font-main);
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+
+        .btn-logout:hover {
+            background: rgba(244, 63, 94, 0.08);
+            border-color: #f43f5e;
+        }
+
+        .task-form {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .task-form input {
+            flex: 1;
+        }
+
+        .task-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            max-height: 220px;
+            overflow-y: auto;
+            padding-right: 0.25rem;
+        }
+
+        .task-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .task-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .task-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            padding: 0.6rem 0.8rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.2rem;
+            transition: color 0.2s;
+        }
+
+        .btn-delete:hover {
+            color: #f43f5e;
+        }
+
+        .empty-list {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Dev terminal console styling */
+        .terminal {
+            background: #02040a;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            font-family: var(--font-code);
+            font-size: 0.72rem;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+            flex: 1;
+        }
+
+        .terminal-head {
+            background: #0d1117;
+            padding: 0.5rem 1rem;
+            border-bottom: 1px solid #1f2937;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 0.35rem;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #f43f5e; }
+        .dot-yellow { background: #eab308; }
+        .dot-green { background: #22c55e; }
+
+        .terminal-title {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .terminal-body {
+            padding: 1rem;
+            overflow-y: auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            height: 380px;
+        }
+
+        .log-info { color: #38bdf8; }
+        .log-success { color: #4ade80; }
+        .log-warn { color: #facc15; }
+        .log-error { color: #f87171; }
+        .log-mongoose { color: #fb7185; }
+        .log-jwt { color: #a78bfa; }
+
+        .banner-error {
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(244, 63, 94, 0.2);
+            color: #f87171;
+            padding: 0.6rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div>
+                <a href="/index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Main Portfolio</a>
+                <h1 style="margin-top: 0.5rem;">MERN Stack CRUD Application</h1>
+                <p class="desc-text" style="margin-top: 0.25rem;">A full-stack architecture simulator tracing Express API routing, JWT token signatures, and MongoDB queries.</p>
+            </div>
+            <span class="tech-badge"><i class="fa-solid fa-database"></i> MERN Stack Simulator</span>
+        </header>
+
+        <div class="grid-2col">
+            <!-- Left Pane: React UI Panel -->
+            <div class="card" id="react-panel">
+                <h3><i class="fa-brands fa-react" style="color: var(--primary);"></i> React Client Frontend</h3>
+                
+                <div class="banner-error" id="error-banner"></div>
+
+                <!-- NOT logged in: AUTH -->
+                <div class="auth-container" id="auth-box">
+                    <h4 id="auth-title" style="font-size: 1.05rem; font-weight: 600; color: #fff;">Sign In to Account</h4>
+                    <form class="auth-form" id="auth-form">
+                        <input type="text" id="auth-username" placeholder="Username (try 'admin')" required>
+                        <input type="password" id="auth-password" placeholder="Password (try 'password123')" required>
+                        <button type="submit" class="btn-primary" id="auth-submit-btn">Log In</button>
+                    </form>
+                    <p class="auth-toggle" id="auth-toggle-p">
+                        Don't have an account? <button type="button" class="toggle-btn" id="auth-toggle-btn">Create one</button>
+                    </p>
+                </div>
+
+                <!-- Logged in: DASHBOARD -->
+                <div class="auth-container" id="dash-box" style="display: none;">
+                    <div class="user-bar">
+                        <span>Logged in as: <strong style="color: var(--primary);" id="dash-user">admin</strong></span>
+                        <button class="btn-logout" id="logout-btn"><i class="fa-solid fa-power-off"></i> Logout</button>
+                    </div>
+
+                    <form class="task-form" id="task-form">
+                        <input type="text" id="task-text" placeholder="Create secure database entry..." required>
+                        <button type="submit" class="btn-primary" style="padding: 0 1rem; white-space: nowrap;">Save to MongoDB</button>
+                    </form>
+
+                    <h4 style="font-size: 0.9rem; font-weight: 600; color: #fff; margin-top: 0.5rem;">Allocated User Tasks</h4>
+                    <ul class="task-list" id="task-list">
+                        <!-- Dynamic items -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right Pane: Backend Server Log Monitor -->
+            <div class="card" style="display: flex; flex-direction: column;">
+                <h3><i class="fa-solid fa-terminal" style="color: var(--purple);"></i> MERN Server Console & Database Monitor</h3>
+                
+                <div class="terminal">
+                    <div class="terminal-head">
+                        <div class="terminal-dots">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                        </div>
+                        <span class="terminal-title">node server.js & mongod (localhost:5000)</span>
+                    </div>
+                    <div class="terminal-body" id="console-logs">
+                        <p class="log-info">[Express] Starting concurrent MERN dev servers...</p>
+                        <p class="log-mongoose">[MongoDB] Connecting to cluster: mongodb://127.0.0.1:27017/mern_db</p>
+                        <p class="log-mongoose">[MongoDB] Database connected successfully</p>
+                        <p class="log-success">[Express] Node.js server running on port 5000</p>
+                        <p class="log-info">[Webpack] Frontend dev package loaded on http://localhost:5173</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock dataset mimicking the backend MongoDB server arrays
+        let dbUsers = [
+            { username: 'admin', password: 'password123' }
+        ];
+
+        let dbTasks = [
+            { id: 1, text: 'Configure MongoDB Cloud cluster', owner: 'admin' },
+            { id: 2, text: 'Implement JWT route protection middleware', owner: 'admin' }
+        ];
+
+        // Active state
+        let currentUser = localStorage.getItem('mern_username') || '';
+        let currentToken = localStorage.getItem('mern_token') || '';
+        let authMode = 'login'; // login | register
+
+        const authBox = document.getElementById('auth-box');
+        const dashBox = document.getElementById('dash-box');
+        const authTitle = document.getElementById('auth-title');
+        const authForm = document.getElementById('auth-form');
+        const authUsernameInput = document.getElementById('auth-username');
+        const authPasswordInput = document.getElementById('auth-password');
+        const authSubmitBtn = document.getElementById('auth-submit-btn');
+        const authToggleBtn = document.getElementById('auth-toggle-btn');
+        const authToggleP = document.getElementById('auth-toggle-p');
+        const errorBanner = document.getElementById('error-banner');
+
+        const dashUser = document.getElementById('dash-user');
+        const taskForm = document.getElementById('task-form');
+        const taskTextInput = document.getElementById('task-text');
+        const taskList = document.getElementById('task-list');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        const consoleLogs = document.getElementById('console-logs');
+
+        function addServerLog(type, message) {
+            const time = new Date().toLocaleTimeString();
+            const p = document.createElement('p');
+            p.className = `log-${type}`;
+            p.innerHTML = `[${time}] ${message}`;
+            consoleLogs.appendChild(p);
+            consoleLogs.scrollTop = consoleLogs.scrollHeight;
+        }
+
+        function showError(msg) {
+            if (msg) {
+                errorBanner.textContent = msg;
+                errorBanner.style.display = 'block';
+            } else {
+                errorBanner.style.display = 'none';
+            }
+        }
+
+        // Switch panels based on login state
+        function updateUIVisibility() {
+            showError('');
+            if (currentToken && currentUser) {
+                authBox.style.display = 'none';
+                dashBox.style.display = 'block';
+                dashUser.textContent = currentUser;
+                renderTasks();
+            } else {
+                authBox.style.display = 'block';
+                dashBox.style.display = 'none';
+            }
+        }
+
+        function renderTasks() {
+            // Filter tasks matching current user (simulating backend check)
+            const userTasks = dbTasks.filter(t => t.owner === currentUser);
+            
+            if (userTasks.length === 0) {
+                taskList.innerHTML = '<li class="empty-list">No tasks found. Save entries above!</li>';
+                return;
+            }
+
+            taskList.innerHTML = '';
+            userTasks.forEach(task => {
+                const li = document.createElement('li');
+                li.className = 'task-item';
+                li.innerHTML = `
+                    <span>${escapeHTML(task.text)}</span>
+                    <button class="btn-delete" onclick="deleteTask(${task.id})" title="Delete Task"><i class="fa-regular fa-trash-can"></i></button>
+                `;
+                taskList.appendChild(li);
+            });
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        // Toggle auth modes
+        authToggleBtn.addEventListener('click', () => {
+            showError('');
+            if (authMode === 'login') {
+                authMode = 'register';
+                authTitle.textContent = 'Create Account';
+                authSubmitBtn.textContent = 'Sign Up';
+                authToggleP.innerHTML = 'Already registered? <button type="button" class="toggle-btn" id="auth-toggle-btn">Sign in</button>';
+            } else {
+                authMode = 'login';
+                authTitle.textContent = 'Sign In to Account';
+                authSubmitBtn.textContent = 'Log In';
+                authToggleP.innerHTML = 'Don\'t have an account? <button type="button" class="toggle-btn" id="auth-toggle-btn">Create one</button>';
+            }
+            // Re-bind the click event because we just overwrote the innerHTML
+            document.getElementById('auth-toggle-btn').addEventListener('click', () => authToggleBtn.click());
+        });
+
+        // Auth Submit handler
+        authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showError('');
+            const username = authUsernameInput.value.trim();
+            const password = authPasswordInput.value.trim();
+
+            if (authMode === 'login') {
+                addServerLog('info', `HTTP POST /api/auth/login`);
+                // Simulate backend check
+                const user = dbUsers.find(u => u.username === username && u.password === password);
+                
+                if (user) {
+                    const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.' + btoa(JSON.stringify({ username })) + '.signature';
+                    currentUser = username;
+                    currentToken = token;
+                    localStorage.setItem('mern_username', username);
+                    localStorage.setItem('mern_token', token);
+
+                    addServerLog('jwt', `JWT issued successfully for payload: { username: "${username}" }`);
+                    addServerLog('success', `Express login approved &rarr; responding 200 OK`);
+                    
+                    authUsernameInput.value = '';
+                    authPasswordInput.value = '';
+                    updateUIVisibility();
+                } else {
+                    addServerLog('warn', `Express login denied &rarr; responding 400 Bad Request (Invalid credentials)`);
+                    showError('Invalid username or password credentials');
+                }
+            } else {
+                // Register
+                addServerLog('info', `HTTP POST /api/auth/register`);
+                const userExists = dbUsers.some(u => u.username === username);
+                
+                if (userExists) {
+                    addServerLog('warn', `Express register denied &rarr; responding 400 Bad Request (User already exists)`);
+                    showError('User already exists');
+                } else {
+                    // Save user
+                    dbUsers.push({ username, password });
+                    addServerLog('mongoose', `Mongoose Schema insert: db.users.insertOne({ username: "${username}" })`);
+                    
+                    const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.' + btoa(JSON.stringify({ username })) + '.signature';
+                    currentUser = username;
+                    currentToken = token;
+                    localStorage.setItem('mern_username', username);
+                    localStorage.setItem('mern_token', token);
+
+                    addServerLog('jwt', `JWT issued successfully for payload: { username: "${username}" }`);
+                    addServerLog('success', `Express registration complete &rarr; responding 201 Created`);
+                    
+                    authUsernameInput.value = '';
+                    authPasswordInput.value = '';
+                    updateUIVisibility();
+                }
+            }
+        });
+
+        // Task Form Submit
+        taskForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = taskTextInput.value.trim();
+            if (!text) return;
+
+            addServerLog('info', `HTTP POST /api/tasks (Payload: "${text}")`);
+            addServerLog('jwt', `Express middleware checking auth token headers: Bearer eyJhbGciOiJ...`);
+            addServerLog('jwt', `Token signature validated. Decoded owner: "${currentUser}"`);
+
+            const newTask = {
+                id: dbTasks.length > 0 ? Math.max(...dbTasks.map(t => t.id)) + 1 : 1,
+                text,
+                owner: currentUser
+            };
+            dbTasks.push(newTask);
+
+            addServerLog('mongoose', `Mongoose Schema insert: db.tasks.insertOne({ text: "${text}", owner: "${currentUser}" })`);
+            addServerLog('success', `Task successfully stored &rarr; responding 201 Created`);
+
+            taskTextInput.value = '';
+            renderTasks();
+        });
+
+        // Delete Task
+        window.deleteTask = function(id) {
+            const task = dbTasks.find(t => t.id === id);
+            if (!task) return;
+
+            if (confirm(`Delete database record: "${task.text}"?`)) {
+                addServerLog('info', `HTTP DELETE /api/tasks/${id}`);
+                addServerLog('jwt', `Token signature validated. Decoded owner: "${currentUser}"`);
+
+                if (task.owner !== currentUser) {
+                    addServerLog('error', `Express authorization error &rarr; Owner mismatch. Responding 403 Forbidden`);
+                    showError('Access denied: You do not own this resource');
+                    return;
+                }
+
+                dbTasks = dbTasks.filter(t => t.id !== id);
+                
+                addServerLog('mongoose', `Mongoose schema delete: db.tasks.deleteOne({ id: ${id} })`);
+                addServerLog('success', `Record deleted successfully &rarr; responding 200 OK`);
+
+                renderTasks();
+            }
+        };
+
+        // Logout
+        logoutBtn.addEventListener('click', () => {
+            addServerLog('info', `Client clearing local token and session headers...`);
+            currentUser = '';
+            currentToken = '';
+            localStorage.removeItem('mern_username');
+            localStorage.removeItem('mern_token');
+            updateUIVisibility();
+        });
+
+        // Initial setup
+        updateUIVisibility();
+        if (currentToken) {
+            addServerLog('info', `Client-side token loaded. Verifying active session with Express...`);
+            addServerLog('jwt', `Active token decoded: { username: "${currentUser}" }`);
+            addServerLog('success', `Session verified. Responding 200 OK.`);
+        }
+    </script>
+</body>
+</html>

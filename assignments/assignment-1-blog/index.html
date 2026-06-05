@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Blog Space | Assignment 1</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-gradient" href="#"><i class="fa-solid fa-feather-pointed me-2"></i>Aayush's Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fw-medium">
+                    <li class="nav-item"><a class="nav-link active" href="#blogs">Articles</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/index.html"><i class="fa-solid fa-arrow-left me-1"></i> Back to Portfolio</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="hero-section text-center py-5 bg-light border-bottom">
+        <div class="container py-4">
+            <span class="badge bg-primary-subtle text-primary mb-2 px-3 py-2 rounded-pill text-uppercase tracking-wider fw-bold">Assignment 1 Showcase</span>
+            <h1 class="display-4 fw-extrabold text-dark mt-2">Responsive Blog Space</h1>
+            <p class="lead text-secondary mx-auto" style="max-width: 600px;">
+                Demonstrating responsive grid-based layouts, custom hover effects, and CSS media queries using Bootstrap components.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <main class="container my-5" id="blogs">
+        <div class="row g-4">
+            <!-- Article 1 -->
+            <div class="col-lg-8">
+                <article class="blog-post card border-0 shadow-sm overflow-hidden mb-4">
+                    <div class="ratio ratio-16x9 bg-secondary-subtle">
+                        <img src="images/grid_layout_banner.png" class="object-fit-cover" alt="Understanding Grid-Based Layout Systems">
+                    </div>
+                    <div class="card-body p-4 p-md-5">
+                        <div class="d-flex gap-2 mb-2">
+                            <span class="badge bg-success-subtle text-success">Web Tech</span>
+                            <span class="text-muted small"><i class="fa-regular fa-clock me-1"></i> June 4, 2026</span>
+                        </div>
+                        <h2 class="card-title fw-bold text-dark mb-3">Understanding Grid-Based Layout Systems</h2>
+                        <p class="card-text text-secondary mb-4">
+                            Grid systems are the foundation of modern web layouts. They enable developers to align components neatly and scale contents responsively from mobile viewports up to large desktop screens. In this blog post, we analyze CSS Grid and Bootstrap row-col grids...
+                        </p>
+                        <a href="#" class="btn btn-primary px-4 py-2 rounded-3">Read Full Article <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    </div>
+                </article>
+
+                <article class="blog-post card border-0 shadow-sm overflow-hidden mb-4">
+                    <div class="ratio ratio-16x9 bg-secondary-subtle">
+                        <img src="images/responsive_design_banner.png" class="object-fit-cover" alt="Solving Layout Shifts with Media Queries">
+                    </div>
+                    <div class="card-body p-4 p-md-5">
+                        <div class="d-flex gap-2 mb-2">
+                            <span class="badge bg-primary-subtle text-primary">Responsive Design</span>
+                            <span class="text-muted small"><i class="fa-regular fa-clock me-1"></i> June 2, 2026</span>
+                        </div>
+                        <h2 class="card-title fw-bold text-dark mb-3">Solving Layout Shifts with Media Queries</h2>
+                        <p class="card-text text-secondary mb-4">
+                            Layout shifts cause poor user experiences. Utilizing Bootstrap's mobile-first responsive utilities, we establish breakpoint conditions where grids adjust dynamically. We discuss fluid margins, adaptive flex directions, and fluid typographic sizing...
+                        </p>
+                        <a href="#" class="btn btn-primary px-4 py-2 rounded-3">Read Full Article <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <div class="position-sticky" style="top: 80px;">
+                    <!-- About Card -->
+                    <div class="card border-0 shadow-sm p-4 mb-4 bg-white" id="about">
+                        <h4 class="fw-bold text-dark mb-3"><i class="fa-solid fa-user-graduate text-primary me-2"></i>Author Info</h4>
+                        <p class="text-secondary small mb-3">
+                            Developed by <strong>Aayush Kumar Rai</strong> as part of the Web Technologies lab course. Designed to validate core responsive markup principles.
+                        </p>
+                        <hr>
+                        <ul class="list-unstyled d-flex gap-3 mb-0 fs-5 text-secondary">
+                            <li><a href="#" class="text-secondary hover-primary"><i class="fa-brands fa-github"></i></a></li>
+                            <li><a href="#" class="text-secondary hover-primary"><i class="fa-brands fa-linkedin"></i></a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Categories widget -->
+                    <div class="card border-0 shadow-sm p-4 mb-4">
+                        <h4 class="fw-bold text-dark mb-3">Course Categories</h4>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="#" class="btn btn-outline-secondary btn-sm rounded-pill px-3">HTML5</a>
+                            <a href="#" class="btn btn-outline-secondary btn-sm rounded-pill px-3">CSS3</a>
+                            <a href="#" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Bootstrap</a>
+                            <a href="#" class="btn btn-outline-secondary btn-sm rounded-pill px-3">RWD</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white-50 text-center py-4 border-top border-secondary">
+        <div class="container">
+            <p class="mb-0 small">&copy; 2026 Aayush Kumar Rai. All rights reserved. Web Technologies Lab Assignment 1.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

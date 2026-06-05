@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrated WT & SE Portfolio | Dashboard</title>
+    <!-- Google Fonts: Plus Jakarta Sans for UI, Fira Code for Snippets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for professional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="dark-theme">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="profile-container">
+                <div class="profile-avatar">
+                    <span class="avatar-text">AR</span>
+                    <div class="avatar-glow"></div>
+                </div>
+                <div class="profile-info">
+                    <h3 class="student-name">Aayush Kumar Rai</h3>
+                    <p class="student-meta">USN: 01FE24BCS223</p>
+                    <p class="student-dept">CS Department (4th Sem)</p>
+                </div>
+            </div>
+            <button class="close-sidebar-btn" id="closeSidebar"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="#home" class="nav-link active"><i class="fa-solid fa-house"></i> <span>Home</span></a></li>
+                <li><a href="#about" class="nav-link"><i class="fa-solid fa-user-tie"></i> <span>About Me</span></a>
+                </li>
+                <li><a href="#skills" class="nav-link"><i class="fa-solid fa-code"></i> <span>Skills</span></a></li>
+                <li><a href="#assignments" class="nav-link"><i class="fa-solid fa-book-open"></i>
+                        <span>Assignments</span></a></li>
+                <li><a href="#project" class="nav-link"><i class="fa-solid fa-diagram-project"></i> <span>Course
+                            Project</span></a></li>
+                <li><a href="#contact" class="nav-link"><i class="fa-solid fa-envelope"></i> <span>Contact</span></a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="semester-badge">4th Sem — CSE</span>
+        </div>
+    </aside>
+
+    <!-- Mobile Top Header Bar -->
+    <header class="mobile-header">
+        <div class="mobile-brand">
+            <div class="mini-avatar">WT</div>
+            <span class="mobile-title">WT & SE Portfolio</span>
+        </div>
+        <button class="hamburger-btn" id="hamburger"><i class="fa-solid fa-bars-staggered"></i></button>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+        <!-- SECTION: HOME -->
+        <section id="home" class="content-section home-section active-section">
+            <div class="hero-bg-glow"></div>
+            <div class="hero-container">
+                <div class="hero-tag">Welcome to my Academic Space</div>
+                <h1 class="hero-title">
+                    Hello, I'm <span class="typing-text text-gradient">Aayush Kumar Rai</span>
+                </h1>
+                <p class="hero-subtitle">
+                    4th Semester Computer Science student at KLE Technological University, Hubli. Junior Under Officer
+                    (JUO) in 28 Karnataka Bn NCC. Fusing software engineering principles with high-fidelity web
+                    technology.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#project" class="btn btn-primary">View Course Project <i
+                            class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <span class="stat-num">5</span>
+                        <span class="stat-lbl">Core Assignments</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-num">1</span>
+                        <span class="stat-lbl">Integrated Capstone</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-num">100%</span>
+                        <span class="stat-lbl">Responsive Design</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: ABOUT ME -->
+        <section id="about" class="content-section">
+            <div class="section-header">
+                <span class="section-tag">Background</span>
+                <h2 class="section-title">About Me</h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-info-card glass-card">
+                    <h3>Academic Background & NCC Leadership</h3>
+                    <p>
+                        I am currently pursuing my Bachelor's degree in Computer Science & Engineering at KLE
+                        Technological University, Hubli (BVBCET). As a Junior Under Officer (JUO) in the 28 Karnataka
+                        Battalion NCC, I strive to integrate leadership, discipline, and active teamwork into my
+                        software development projects.
+                    </p>
+                    <p>
+                        My interest lies in building software solutions that solve real-world problems. Outside of
+                        technical courses, I enjoy content creation, public speaking, video editing, and studying Indian
+                        history.
+                    </p>
+                    <div class="about-meta-list">
+                        <div class="meta-item">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <div>
+                                <strong>Institution:</strong>
+                                <span>KLE Technological University, Hubli</span>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fa-solid fa-university"></i>
+                            <div>
+                                <strong>Department:</strong>
+                                <span>Computer Science & Engineering</span>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <div>
+                                <strong>Semester / Year:</strong>
+                                <span>4th Sem / 2nd Year (2025-26)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-interests-card glass-card">
+                    <h3>Core Focus Areas</h3>
+                    <div class="focus-grid">
+                        <div class="focus-item">
+                            <div class="focus-icon"><i class="fa-brands fa-react"></i></div>
+                            <h4>Modern Frontend Web Tech</h4>
+                            <p>Building intuitive SPAs with optimal state transitions and modern rendering paradigms.
+                            </p>
+                        </div>
+                        <div class="focus-item">
+                            <div class="focus-icon"><i class="fa-solid fa-gears"></i></div>
+                            <h4>Software Engineering Design</h4>
+                            <p>Applying UML architectures, design pattern strategies, and Agile SCRUM methodologies.</p>
+                        </div>
+                        <div class="focus-item">
+                            <div class="focus-icon"><i class="fa-solid fa-terminal"></i></div>
+                            <h4>DevOps & CI/CD Practices</h4>
+                            <p>Automating tests, working with containerized services, and checking deployments.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: SKILLS -->
+        <section id="skills" class="content-section">
+            <div class="section-header">
+                <span class="section-tag">Proficiency</span>
+                <h2 class="section-title">Technical Skills</h2>
+            </div>
+
+            <div class="skills-grid">
+                <!-- Frontend -->
+                <div class="skills-category-card glass-card">
+                    <div class="category-header">
+                        <i class="fa-solid fa-desktop category-icon"></i>
+                        <h3>Frontend Technologies</h3>
+                    </div>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-meta">
+                                <span class="skill-name">HTML5 & CSS3</span>
+                                <span class="skill-perc">90% (Advanced)</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-meta">
+                                <span class="skill-name">JavaScript (ES6+)</span>
+                                <span class="skill-perc">85% (Advanced)</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-meta">
+                                <span class="skill-name">React.js</span>
+                                <span class="skill-perc">80% (Intermediate)</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-meta">
+                                <span class="skill-name">Bootstrap / Tailwind CSS</span>
+                                <span class="skill-perc">75% (Intermediate)</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend & Databases -->
+                <div class="skills-category-card glass-card">
+                    <div class="category-header">
+                        <i class="fa-solid fa-server category-icon"></i>
+                        <h3>Backend & Database</h3>
+                    </div>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-meta">
+                                <span class="skill-name">Node.js / Express</span>
+                                <span class="skill-perc">80% (Intermediate)</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-meta">
+                                <span class="skill-name">MongoDB</span>
+                                <span class="skill-perc">75% (Intermediate)</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-meta">
+                                <span class="skill-name">MySQL</span>
+                                <span class="skill-perc">70% (Intermediate)</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 70%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-meta">
+                                <span class="skill-name">RESTful APIs Design</span>
+                                <span class="skill-perc">85% (Advanced)</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Software Engineering & Tools -->
+                <div class="skills-category-card glass-card">
+                    <div class="category-header">
+                        <i class="fa-solid fa-screwdriver-wrench category-icon"></i>
+                        <h3>SE Methodologies & Tools</h3>
+                    </div>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-meta">
+                                <span class="skill-name">Git & GitHub</span>
+                                <span class="skill-perc">85% (Advanced)</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-meta">
+                                <span class="skill-name">Agile SCRUM / Jira</span>
+                                <span class="skill-perc">75% (Intermediate)</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-meta">
+                                <span class="skill-name">UML Modeling & Systems Design</span>
+                                <span class="skill-perc">80% (Intermediate)</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-meta">
+                                <span class="skill-name">Jest / Mocha / Testing Tools</span>
+                                <span class="skill-perc">70% (Intermediate)</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 70%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: LEARNING & ASSIGNMENTS -->
+        <section id="assignments" class="content-section">
+            <div class="section-header">
+                <span class="section-tag">Course Labs</span>
+                <h2 class="section-title">Learning & Assignments</h2>
+            </div>
+
+            <div class="assignments-wrapper">
+                <!-- Vertical tabs list -->
+                <div class="assignments-tabs">
+                    <button class="tab-btn active" data-tab="assign1">
+                        <span class="tab-num">01</span>
+                        <div class="tab-label-group">
+                            <span class="tab-title">Personal Blog</span>
+                            <span class="tab-sub">HTML & CSS Responsive</span>
+                        </div>
+                    </button>
+                    <button class="tab-btn" data-tab="assign2">
+                        <span class="tab-num">02</span>
+                        <div class="tab-label-group">
+                            <span class="tab-title">To-Do List App</span>
+                            <span class="tab-sub">Vanilla JS DOM & State</span>
+                        </div>
+                    </button>
+                    <button class="tab-btn" data-tab="assign3">
+                        <span class="tab-num">03</span>
+                        <div class="tab-label-group">
+                            <span class="tab-title">Blog Notes API</span>
+                            <span class="tab-sub">Node & Express REST API</span>
+                        </div>
+                    </button>
+                    <button class="tab-btn" data-tab="assign4">
+                        <span class="tab-num">04</span>
+                        <div class="tab-label-group">
+                            <span class="tab-title">Movie Search App</span>
+                            <span class="tab-sub">React SPA Hooks & API</span>
+                        </div>
+                    </button>
+                    <button class="tab-btn" data-tab="assign5">
+                        <span class="tab-num">05</span>
+                        <div class="tab-label-group">
+                            <span class="tab-title">Full Stack MERN</span>
+                            <span class="tab-sub">End-to-End CRUD Enq.</span>
+                        </div>
+                    </button>
+                </div>                <!-- Tab content details pane -->
+                <div class="assignments-content">
+
+                    <!-- Assignment 1 -->
+                    <div class="assignment-pane active" id="assign1">
+                        <div class="pane-header">
+                            <span class="assign-badge">Assignment 1</span>
+                            <h3>Personal Blog Website</h3>
+                            <div class="tech-tags">
+                                <span><i class="fa-brands fa-html5"></i> HTML5</span>
+                                <span><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                                <span><i class="fa-brands fa-bootstrap"></i> Bootstrap 5</span>
+                            </div>
+                        </div>
+
+                        <div class="pane-body">
+                            <div class="pane-main-desc">
+                                <h4>Description & Features</h4>
+                                <p>Designed and built a responsive personal blogging website. Built using grid-based layouts and Bootstrap columns to showcase structured article cards, featuring custom image containers, reading metadata, and smooth hover animations.</p>
+                            </div>
+
+                            <!-- Live Action Demo Bar -->
+                            <div class="live-action-card glass-card" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border-radius: 12px; background: rgba(6, 182, 212, 0.03); border: 1px dashed var(--cyan); margin-bottom: var(--spacing-md); gap: 1rem; flex-wrap: wrap;">
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <i class="fa-solid fa-earth-americas" style="font-size: 1.6rem; color: var(--cyan);"></i>
+                                    <div>
+                                        <h5 style="margin: 0; font-size: 0.85rem; font-weight: 600; color: #fff;">Assignment Live Demo</h5>
+                                        <p style="margin: 0; font-size: 0.75rem; color: var(--text-muted);">Explore the fully working responsive Bootstrap website in a new tab.</p>
+                                    </div>
+                                </div>
+                                <a href="assignments/assignment-1-blog/index.html" target="_blank" class="btn btn-outline btn-sm" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; border-color: var(--cyan); color: var(--cyan);">
+                                    <i class="fa-solid fa-square-arrow-up-right"></i> Launch Live App
+                                </a>
+                            </div>
+
+                            <div class="pane-collapsibles">
+                                <details class="glass-collapse">
+                                    <summary>Challenges & Solutions</summary>
+                                    <div class="collapse-content">
+                                        <p><strong>Challenge:</strong> Maintaining strict card column sizes and avoiding content overflows across dynamic layout widths (between 768px and 1024px).</p>
+                                        <p><strong>Solution:</strong> Solved responsive design grid limitations using specific media-query overrides and setting responsive aspect ratio parameters on element body columns.</p>
+                                    </div>
+                                </details>
+                                <details class="glass-collapse">
+                                    <summary>Learning Reflection</summary>
+                                    <div class="collapse-content">
+                                        <p>This assignment helped solidify the core elements of responsive web design (RWD). Building a grid layout manually helped me understand layout spacing constraints, typography scaling, and standard Bootstrap grid rows.</p>
+                                    </div>
+                                </details>
+                                <details class="glass-collapse">
+                                    <summary>Code Snippet</summary>
+                                    <div class="collapse-content">
+                                        <div class="code-header">
+                                            <span>styles.css (Card Hover Animations)</span>
+                                            <button class="copy-code-btn" data-clipboard="assign1-code"><i class="fa-regular fa-copy"></i> Copy</button>
+                                        </div>
+                                        <pre><code id="assign1-code">.blog-post {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    border-radius: 12px;
+}
+
+.blog-post:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08) !important;
+}</code></pre>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Assignment 2 -->
+                    <div class="assignment-pane" id="assign2">
+                        <div class="pane-header">
+                            <span class="assign-badge">Assignment 2</span>
+                            <h3>To-Do List Application</h3>
+                            <div class="tech-tags">
+                                <span><i class="fa-brands fa-html5"></i> HTML5</span>
+                                <span><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                                <span><i class="fa-brands fa-js"></i> Vanilla JavaScript</span>
+                            </div>
+                        </div>
+
+                        <div class="pane-body">
+                            <div class="pane-main-desc">
+                                <h4>Description & Features</h4>
+                                <p>Created a dynamic To-Do List Application that uses core JavaScript DOM manipulation, event listeners, and LocalStorage for local state persistence. Users can add tasks, mark tasks complete, delete tasks, and filter task items based on active status.</p>
+                            </div>
+
+                            <!-- Live Action Demo Bar -->
+                            <div class="live-action-card glass-card" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border-radius: 12px; background: rgba(6, 182, 212, 0.03); border: 1px dashed var(--cyan); margin-bottom: var(--spacing-md); gap: 1rem; flex-wrap: wrap;">
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <i class="fa-solid fa-earth-americas" style="font-size: 1.6rem; color: var(--cyan);"></i>
+                                    <div>
+                                        <h5 style="margin: 0; font-size: 0.85rem; font-weight: 600; color: #fff;">Assignment Live Demo</h5>
+                                        <p style="margin: 0; font-size: 0.75rem; color: var(--text-muted);">Explore the fully working Vanilla JavaScript To-Do app in a new tab.</p>
+                                    </div>
+                                </div>
+                                <a href="assignments/assignment-2-todo/index.html" target="_blank" class="btn btn-outline btn-sm" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; border-color: var(--cyan); color: var(--cyan);">
+                                    <i class="fa-solid fa-square-arrow-up-right"></i> Launch Live App
+                                </a>
+                            </div>
+
+                            <div class="pane-collapsibles">
+                                <details class="glass-collapse">
+                                    <summary>Challenges & Solutions</summary>
+                                    <div class="collapse-content">
+                                        <p><strong>Challenge:</strong> Handling DOM updates dynamically while managing persistent state synchronization on LocalStorage read/writes.</p>
+                                        <p><strong>Solution:</strong> Established systematic state arrays (`tasks`) mapped to JSON string representation storage, running full rebuild renders whenever items change.</p>
+                                    </div>
+                                </details>
+                                <details class="glass-collapse">
+                                    <summary>Learning Reflection</summary>
+                                    <div class="collapse-content">
+                                        <p>Gained deep familiarity with the JavaScript DOM API and event handling workflows. Managing state locally without frontend frameworks highlighted the importance of clean state-to-UI update cycles.</p>
+                                    </div>
+                                </details>
+                                <details class="glass-collapse">
+                                    <summary>Code Snippet</summary>
+                                    <div class="collapse-content">
+                                        <div class="code-header">
+                                            <span>app.js (Task Storage State)</span>
+                                            <button class="copy-code-btn" data-clipboard="assign2-code"><i class="fa-regular fa-copy"></i> Copy</button>
+                                        </div>
+                                        <pre><code id="assign2-code">// Save tasks list to LocalStorage
+function saveTasks() {
+    localStorage.setItem('todo_tasks', JSON.stringify(tasks));
+}
+
+// Render dynamic items to page
+function renderTasks() {
+    todoList.innerHTML = '';
+    const filtered = tasks.filter(task => {
+        if (currentFilter === 'active') return !task.completed;
+        if (currentFilter === 'completed') return task.completed;
+        return true;
+    });
+    // ... item rendering logic
+}</code></pre>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Assignment 3 -->
+                    <div class="assignment-pane" id="assign3">
+                        <div class="pane-header">
+                            <span class="assign-badge">Assignment 3</span>
+                            <h3>Blog / Notes REST API</h3>
+                            <div class="tech-tags">
+                                <span><i class="fa-brands fa-node-js"></i> Node.js</span>
+                                <span>Express.js</span>
+                                <span>API Router</span>
+                            </div>
+                        </div>
+
+                        <div class="pane-body">
+                            <div class="pane-main-desc">
+                                <h4>Description & Features</h4>
+                                <p>Constructed a backend REST API using Node.js and Express to manage note resources. The endpoint supports robust CRUD routing, request validation middleware, customized HTTP status code responses, and centralized request logging.</p>
+                            </div>
+
+                            <!-- Live Action Demo Bar -->
+                            <div class="live-action-card glass-card" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border-radius: 12px; background: rgba(6, 182, 212, 0.03); border: 1px dashed var(--cyan); margin-bottom: var(--spacing-md); gap: 1rem; flex-wrap: wrap;">
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <i class="fa-solid fa-earth-americas" style="font-size: 1.6rem; color: var(--cyan);"></i>
+                                    <div>
+                                        <h5 style="margin: 0; font-size: 0.85rem; font-weight: 600; color: #fff;">Assignment Live Demo</h5>
+                                        <p style="margin: 0; font-size: 0.75rem; color: var(--text-muted);">Explore the fully working Express.js Notes REST API simulator in a new tab.</p>
+                                    </div>
+                                </div>
+                                <a href="assignments/assignment-3-notes-api/index.html" target="_blank" class="btn btn-outline btn-sm" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; border-color: var(--cyan); color: var(--cyan);">
+                                    <i class="fa-solid fa-square-arrow-up-right"></i> Launch Live API Tester
+                                </a>
+                            </div>
+
+                            <!-- Terminal console panel -->
+                            <div class="terminal-container" style="margin-bottom: var(--spacing-md); display: flex; flex-direction: column; gap: 0.5rem;">
+                                <h5 style="margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fa-solid fa-terminal" style="color: var(--cyan);"></i> Backend Server Logs
+                                </h5>
+                                <div class="mongo-console" style="min-height: 180px;">
+                                    <div class="console-head">
+                                        <span>Terminal console — Express REST Server</span>
+                                        <span class="pulse-indicator"></span>
+                                    </div>
+                                    <div class="console-body" style="background: #020408; padding: 0.75rem; border-radius: 0 0 10px 10px; font-family: var(--font-code); font-size: 0.75rem;">
+                                        <p class="log-info">> cd assignments/assignment-3-notes-api</p>
+                                        <p class="log-info">> npm start</p>
+                                        <p class="log-success">Express REST API running on http://localhost:5000</p>
+                                        <p class="log-query">[2026-06-04T12:05:00] GET request to /api/notes -> 200 OK</p>
+                                        <p class="log-query">[2026-06-04T12:05:32] POST request to /api/notes -> 201 Created</p>
+                                        <p class="log-success">Successfully inserted note: {"id": 3, "title": "Node REST API", "content": "..."}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pane-collapsibles">
+                                <details class="glass-collapse">
+                                    <summary>Challenges & Solutions</summary>
+                                    <div class="collapse-content">
+                                        <p><strong>Challenge:</strong> Structuring Express routes and request validation middleware to reject incomplete POST payloads without terminating the Node process thread.</p>
+                                        <p><strong>Solution:</strong> Programmed validation interceptor handlers that parse body parameters and issue immediate 400 Bad Request error codes if titles or contents are missing.</p>
+                                    </div>
+                                </details>
+                                <details class="glass-collapse">
+                                    <summary>Learning Reflection</summary>
+                                    <div class="collapse-content">
+                                        <p>Understood client-server architectures, RESTful design parameters, HTTP request-response structures, Express routes, and how asynchronous middleware stacks process API operations sequentially.</p>
+                                    </div>
+                                </details>
+                                <details class="glass-collapse">
+                                    <summary>Code Snippet</summary>
+                                    <div class="collapse-content">
+                                        <div class="code-header">
+                                            <span>server.js (Express Middleware & Routes)</span>
+                                            <button class="copy-code-btn" data-clipboard="assign3-code"><i class="fa-regular fa-copy"></i> Copy</button>
+                                        </div>
+                                        <pre><code id="assign3-code">// Validation Middleware
+function validateNoteBody(req, res, next) {
+    const { title, content } = req.body;
+    if (!title || !content) {
+        return res.status(400).json({ error: 'Title and Content fields are required' });
+    }
+    next();
+}
+
+// POST endpoint with middleware validation
+app.post('/api/notes', validateNoteBody, (req, res) => {
+    const { title, content } = req.body;
+    const newNote = { id: Date.now(), title, content };
+    notes.push(newNote);
+    res.status(201).json(newNote);
+});</code></pre>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Assignment 4 -->
+                    <div class="assignment-pane" id="assign4">
+                        <div class="pane-header">
+                            <span class="assign-badge">Assignment 4</span>
+                            <h3>Movie Search Application</h3>
+                            <div class="tech-tags">
+                                <span><i class="fa-brands fa-react"></i> React.js</span>
+                                <span>Hooks</span>
+                                <span>Third-Party API</span>
+                            </div>
+                        </div>
+
+                        <div class="pane-body">
+                            <div class="pane-main-desc">
+                                <h4>Description & Features</h4>
+                                <p>Developed a Single Page Application (SPA) displaying movie details matching search inputs. Built with React functional components and hooks (`useState`, `useEffect`) to simulate API operations with a 500ms keystroke debounce.</p>
+                            </div>
+
+                            <!-- Live Action Demo Bar -->
+                            <div class="live-action-card glass-card" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border-radius: 12px; background: rgba(6, 182, 212, 0.03); border: 1px dashed var(--cyan); margin-bottom: var(--spacing-md); gap: 1rem; flex-wrap: wrap;">
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <i class="fa-solid fa-earth-americas" style="font-size: 1.6rem; color: var(--cyan);"></i>
+                                    <div>
+                                        <h5 style="margin: 0; font-size: 0.85rem; font-weight: 600; color: #fff;">Assignment Live Demo</h5>
+                                        <p style="margin: 0; font-size: 0.75rem; color: var(--text-muted);">Explore the debounced React.js Movie Search App in a new tab.</p>
+                                    </div>
+                                </div>
+                                <a href="assignments/assignment-4-movie/index_demo.html" target="_blank" class="btn btn-outline btn-sm" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; border-color: var(--cyan); color: var(--cyan);">
+                                    <i class="fa-solid fa-square-arrow-up-right"></i> Launch Live App
+                                </a>
+                            </div>
+
+                            <!-- Terminal console panel -->
+                            <div class="terminal-container" style="margin-bottom: var(--spacing-md); display: flex; flex-direction: column; gap: 0.5rem;">
+                                <h5 style="margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fa-solid fa-terminal" style="color: var(--cyan); "></i> Local Vite Dev server
+                                </h5>
+                                <div class="mongo-console" style="min-height: 180px;">
+                                    <div class="console-head">
+                                        <span>Terminal console — React Dev Build (Vite)</span>
+                                        <span class="pulse-indicator"></span>
+                                    </div>
+                                    <div class="console-body" style="background: #020408; padding: 0.75rem; border-radius: 0 0 10px 10px; font-family: var(--font-code); font-size: 0.75rem;">
+                                        <p class="log-info">> cd assignments/assignment-4-movie</p>
+                                        <p class="log-info">> npm run dev</p>
+                                        <p class="log-success">  VITE v4.4.5  ready in 254 ms</p>
+                                        <p class="log-success">  ➜  Local:   http://localhost:5173/</p>
+                                        <p class="log-info">  ➜  press h to show help</p>
+                                        <p class="log-query">[HMR] update /src/App.jsx (500ms debounce trigger state check)</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pane-collapsibles">
+                                <details class="glass-collapse">
+                                    <summary>Challenges & Solutions</summary>
+                                    <div class="collapse-content">
+                                        <p><strong>Challenge:</strong> Avoiding API rate-limiting blocks and redundant network requests when updating state values on quick keypress events.</p>
+                                        <p><strong>Solution:</strong> Configured a timeout inside a React `useEffect` hook that waits for typing to stop for 500ms before triggering state queries, returning clear timeouts as cleanups.</p>
+                                    </div>
+                                </details>
+                                <details class="glass-collapse">
+                                    <summary>Learning Reflection</summary>
+                                    <div class="collapse-content">
+                                        <p>Familiarized with component structures, unidirectional state updates, hook patterns, lifecycle side-effects, and standard third-party request parsing within a React virtual DOM workspace.</p>
+                                    </div>
+                                </details>
+                                <details class="glass-collapse">
+                                    <summary>Code Snippet</summary>
+                                    <div class="collapse-content">
+                                        <div class="code-header">
+                                            <span>App.jsx (useEffect Debounce Hook)</span>
+                                            <button class="copy-code-btn" data-clipboard="assign4-code"><i class="fa-regular fa-copy"></i> Copy</button>
+                                        </div>
+                                        <pre><code id="assign4-code">const [query, setQuery] = useState('');
+const [debouncedQuery, setDebouncedQuery] = useState('');
+
+// DEBOUNCE EFFECT: Wait 500ms after query typing stops
+useEffect(() => {
+    const handler = setTimeout(() => {
+        setDebouncedQuery(query);
+    }, 500);
+
+    return () => clearTimeout(handler); // Cleanup on text change
+}, [query]);</code></pre>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Assignment 5 -->
+                    <div class="assignment-pane" id="assign5">
+                        <div class="pane-header">
+                            <span class="assign-badge">Assignment 5</span>
+                            <h3>Full-Stack MERN Application</h3>
+                            <div class="tech-tags">
+                                <span>MERN Stack</span>
+                                <span>MongoDB</span>
+                                <span>JWT Auth</span>
+                                <span>CRUD Operation</span>
+                            </div>
+                        </div>
+
+                        <div class="pane-body">
+                            <div class="pane-main-desc">
+                                <h4>Description & Features</h4>
+                                <p>Engineered an end-to-end full stack web application using MongoDB, Express.js, React, and Node.js. The tool supports user token registration (JSON Web Tokens), database modeling schemas (Mongoose), secured state updates, dashboard panels, and full CRUD resource pipelines.</p>
+                            </div>
+
+                            <!-- Live Action Demo Bar -->
+                            <div class="live-action-card glass-card" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border-radius: 12px; background: rgba(6, 182, 212, 0.03); border: 1px dashed var(--cyan); margin-bottom: var(--spacing-md); gap: 1rem; flex-wrap: wrap;">
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <i class="fa-solid fa-earth-americas" style="font-size: 1.6rem; color: var(--cyan);"></i>
+                                    <div>
+                                        <h5 style="margin: 0; font-size: 0.85rem; font-weight: 600; color: #fff;">Assignment Live Demo</h5>
+                                        <p style="margin: 0; font-size: 0.75rem; color: var(--text-muted);">Explore the MERN Stack application simulator with live logging in a new tab.</p>
+                                    </div>
+                                </div>
+                                <a href="assignments/assignment-5-mern/index.html" target="_blank" class="btn btn-outline btn-sm" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; border-color: var(--cyan); color: var(--cyan);">
+                                    <i class="fa-solid fa-square-arrow-up-right"></i> Launch Live App
+                                </a>
+                            </div>
+
+                            <!-- Terminal console panel -->
+                            <div class="terminal-container" style="margin-bottom: var(--spacing-md); display: flex; flex-direction: column; gap: 0.5rem;">
+                                <h5 style="margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fa-solid fa-terminal" style="color: var(--cyan);"></i> Concurrent Execution Logs
+                                </h5>
+                                <div class="mongo-console" style="min-height: 200px;">
+                                    <div class="console-head">
+                                        <span>Terminal log — MERN Dev Runner</span>
+                                        <span class="pulse-indicator"></span>
+                                    </div>
+                                    <div class="console-body" style="background: #020408; padding: 0.75rem; border-radius: 0 0 10px 10px; font-family: var(--font-code); font-size: 0.75rem;">
+                                        <p class="log-info">> npm run install-all</p>
+                                        <p class="log-success">Installed backend & frontend node modules recursively</p>
+                                        <p class="log-info">> npm run dev-backend & npm run dev-frontend</p>
+                                        <p class="log-success">[backend] Express server running on http://localhost:5000</p>
+                                        <p class="log-success">[frontend] Vite React frontend running on http://localhost:5173</p>
+                                        <p class="log-query">[backend] POST /api/auth/login -> 200 OK (JWT Token Issued)</p>
+                                        <p class="log-query">[backend] GET /api/tasks -> 200 OK (Fetched user documents)</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pane-collapsibles">
+                                <details class="glass-collapse">
+                                    <summary>Challenges & Solutions</summary>
+                                    <div class="collapse-content">
+                                        <p><strong>Challenge:</strong> Handling stale UI states when API data changes on database backends but doesn't trigger state refetches on frontend UI pages.</p>
+                                        <p><strong>Solution:</strong> Configured optimistic UI renders that reload component entries instantly on trigger and roll back to server state values if API responses return errors.</p>
+                                    </div>
+                                </details>
+                                <details class="glass-collapse">
+                                    <summary>Learning Reflection</summary>
+                                    <div class="collapse-content">
+                                        <p>Acquired an understanding of combining multiple development stack layers, managing environment configurations, CORS restrictions, session security flows, and building unified full stack web apps.</p>
+                                    </div>
+                                </details>
+                                <details class="glass-collapse">
+                                    <summary>Code Snippet</summary>
+                                    <div class="collapse-content">
+                                        <div class="code-header">
+                                            <span>server.js (JWT Verification Middleware)</span>
+                                            <button class="copy-code-btn" data-clipboard="assign5-code"><i class="fa-regular fa-copy"></i> Copy</button>
+                                        </div>
+                                        <pre><code id="assign5-code">function verifyToken(req, res, next) {
+    const authHeader = req.headers['authorization'];
+    const token = authHeader && authHeader.split(' ')[1]; // Bearer &lt;token&gt;
+
+    if (!token) {
+        return res.status(401).json({ error: 'Authorization denied' });
+    }
+
+    try {
+        const decoded = jwt.verify(token, JWT_SECRET);
+        req.user = decoded;
+        next();
+    } catch (err) {
+        res.status(403).json({ error: 'Token is invalid' });
+    }
+}</code></pre>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: INTEGRATED COURSE PROJECT -->
+        <section id="project" class="content-section">
+            <div class="section-header">
+                <span class="section-tag">Capstone</span>
+                <h2 class="section-title">Integrated Course Project</h2>
+                <p class="project-tagline">Linking WT Architecture & SE Development Lifecycle</p>
+            </div>
+
+            <!-- Project Internal Navigation Tab-Bar -->
+            <div class="project-nav-container">
+                <ul class="project-sub-nav">
+                    <li><button class="project-sub-btn active" data-subtab="proj-team">A. Team & Overview</button></li>
+                    <li><button class="project-sub-btn" data-subtab="proj-requirements">B. Requirements & SCRUM</button>
+                    </li>
+                    <li><button class="project-sub-btn" data-subtab="proj-design">C. System Design (UML)</button></li>
+                    <li><button class="project-sub-btn" data-subtab="proj-implementation">D. Implementation</button>
+                    </li>
+                    <li><button class="project-sub-btn" data-subtab="proj-testing">E. Testing & DevOps</button></li>
+                    <li><button class="project-sub-btn" data-subtab="proj-reflection">F. Reflections</button></li>
+                </ul>
+            </div>
+
+            <!-- Project Content Container -->
+            <div class="project-tab-content glass-card">
+
+                <!-- SUBTAB: TEAM & OVERVIEW -->
+                <div class="project-pane active" id="proj-team">
+                    <div class="grid-2col">
+                        <div class="sub-pane-details">
+                            <span class="subtab-tag">Team Specifications</span>
+                            <h3>Collaborative Team & Project Scope</h3>
+
+                            <div class="team-cards-grid">
+                                <div class="team-member-card">
+                                    <div class="member-photo"><i class="fa-solid fa-user-astronaut"></i></div>
+                                    <div class="member-meta">
+                                        <h4>Shubhang R</h4>
+                                        <p>Roll: 316 | USN: 01FE24BCS090</p>
+                                        <p class="member-role">System Architect (Sprint 1)</p>
+                                    </div>
+                                </div>
+                                <div class="team-member-card">
+                                    <div class="member-photo"><i class="fa-solid fa-user-ninja"></i></div>
+                                    <div class="member-meta">
+                                        <h4>Aayush Kumar Rai</h4>
+                                        <p>Roll: 347 | USN: 01FE24BCS223</p>
+                                        <p class="member-role">Full-Stack Developer (Sprint 2)</p>
+                                    </div>
+                                </div>
+                                <div class="team-member-card">
+                                    <div class="member-photo"><i class="fa-solid fa-user-shield"></i></div>
+                                    <div class="member-meta">
+                                        <h4>Kedar Nimbalkar</h4>
+                                        <p>Roll: 323 | USN: 01FE24BCS159</p>
+                                        <p class="member-role">QA Lead (Sprint 3)</p>
+                                    </div>
+                                </div>
+                                <div class="team-member-card">
+                                    <div class="member-photo"><i class="fa-solid fa-user-gear"></i></div>
+                                    <div class="member-meta">
+                                        <h4>Sanskruti Agasgekar</h4>
+                                        <p>Roll: 333 | USN: 01FE24BCS169</p>
+                                        <p class="member-role">DevOps Lead (Sprint 3)</p>
+                                    </div>
+                                </div>
+                                <div class="team-member-card">
+                                    <div class="member-photo"><i class="fa-solid fa-user-tie"></i></div>
+                                    <div class="member-meta">
+                                        <h4>Navya Pandey</h4>
+                                        <p>Roll: 340 | USN: 01FE24BCS214</p>
+                                        <p class="member-role">Requirements Analyst</p>
+                                    </div>
+                                </div>
+                                <div class="team-member-card">
+                                    <div class="member-photo"><i class="fa-solid fa-user-pen"></i></div>
+                                    <div class="member-meta">
+                                        <h4>Sakshi K</h4>
+                                        <p>Roll: 343 | USN: 01FE24BCS218</p>
+                                        <p class="member-role">UI/UX & Documentation</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="project-meta-box">
+                                <h4>Project Title: <span class="text-cyan">SmartBOV — Ride Reserve</span></h4>
+                                <p><strong>Problem Statement:</strong> Passengers at Hubballi Junction Railway Station
+                                    face difficulty moving between platforms due to the station's large size. Elderly
+                                    and physically disabled passengers especially struggle since there is no structured
+                                    system to book Battery Operated Vehicles (BOVs).</p>
+                                <p><strong>Objectives & Motivation:</strong> Ride Reserve is a real-time, three-role web
+                                    application that digitizes BOV booking at Hubballi Junction — allowing passengers to
+                                    book rides, drivers to manage and accept requests, and admins to oversee the entire
+                                    operation from a single dashboard. Key objectives include establishing clean driver
+                                    queues, coordination logs, passenger timeouts to prevent infinite waits, and
+                                    whitespace-tolerant PIN validation.</p>
+                            </div>
+                        </div>
+
+                        <div class="team-photo-container">
+                            <div class="group-photo-card glass-card" style="margin-bottom: var(--spacing-sm); padding: 0.5rem; text-align: center;">
+                                <img src="assets/group_photo.jpg" alt="Ride Reserve Team Photograph" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+                                <p style="text-align: center; font-size: 0.75rem; color: var(--text-muted); margin-top: 0.4rem; margin-bottom: 0;">Ride Reserve Team at Hubballi Junction Station</p>
+                            </div>
+                            <div class="overview-box">
+                                <h5>Target Users</h5>
+                                <ul>
+                                    <li><i class="fa-solid fa-wheelchair"></i> Elderly & Disabled Passengers</li>
+                                    <li><i class="fa-solid fa-id-card-clip"></i> Station BOV Drivers</li>
+                                    <li><i class="fa-solid fa-user-gear"></i> Hubli Railway Administrators</li>
+                                </ul>
+                                <h5>Technologies Employed</h5>
+                                <div class="tech-grid-small">
+                                    <span>React (TS)</span>
+                                    <span>Node.js</span>
+                                    <span>Firebase / Firestore</span>
+                                    <span>MongoDB Cloud</span>
+                                    <span>Socket.IO</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUBTAB: REQUIREMENTS & SCRUM -->
+                <div class="project-pane" id="proj-requirements">
+                    <div class="sprint-overview">
+                        <span class="subtab-tag">Agile Lifecycle</span>
+                        <h3>SCRUM Sprint Organization</h3>
+
+                        <div class="sprints-grid">
+                            <div class="sprint-card">
+                                <div class="sprint-num">Sprint 1</div>
+                                <h4>System Scaffolding</h4>
+                                <ul>
+                                    <li>Design schema models & types</li>
+                                    <li>Define Firestore access rules</li>
+                                    <li>Role: Shubhang R (Architect)</li>
+                                </ul>
+                            </div>
+                            <div class="sprint-card">
+                                <div class="sprint-num">Sprint 2</div>
+                                <h4>Interactive Portals</h4>
+                                <ul>
+                                    <li>Build Passenger PNR flow</li>
+                                    <li>Build Driver allocated rides panel</li>
+                                    <li>Role: Aayush Kumar Rai (Developer)</li>
+                                </ul>
+                            </div>
+                            <div class="sprint-card">
+                                <div class="sprint-num">Sprint 3</div>
+                                <h4>Admin Console & CI</h4>
+                                <ul>
+                                    <li>Build Admin analytics panel</li>
+                                    <li>Write GitHub Actions runners</li>
+                                    <li>Role: Kedar N. & Sanskruti A. (DevOps/QA)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="separator">
+
+                    <div class="user-stories-section">
+                        <h3>User Stories & Non-Functional Requirements</h3>
+                        <div class="grid-2col">
+                            <div class="user-stories-table">
+                                <h5>User Stories & Acceptance Criteria</h5>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Role</th>
+                                            <th>Need (I want to...)</th>
+                                            <th>Acceptance Criteria</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Passenger</td>
+                                            <td>Search by Train/PNR and book platform transfers</td>
+                                            <td>PNR lookup fetches platform numbers and updates local booking queue.
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Station Driver</td>
+                                            <td>See allocated requests and verify boarding via PIN</td>
+                                            <td>Rides accepted by other drivers lock. Boarding requires checking a
+                                                4-digit PIN.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Station Admin</td>
+                                            <td>Monitor BOV allocations and set peak delays</td>
+                                            <td>Analytics metrics dashboard renders active rides. Delay adjustments
+                                                update timings.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="nfr-card glass-card">
+                                <h5>Non-Functional Requirements</h5>
+                                <ul>
+                                    <li><strong>Concurrency:</strong> Supports transaction-based seat allotments to
+                                        avoid over-allocation under race conditions.</li>
+                                    <li><strong>Security:</strong> Custom database rule checks ensuring passengers only
+                                        access/cancel their own rides.</li>
+                                    <li><strong>Responsiveness:</strong> Fluid execution and clean grid spacing across
+                                        all mobile screen layouts.</li>
+                                    <li><strong>Availability:</strong> Mock logic fallback triggers if Firebase remote
+                                        DB services are disconnected.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="separator">
+
+                    <div class="grid-2col">
+                        <div class="client-visit-card glass-card" style="padding: 1rem; text-align: center;">
+                            <h5 style="margin-bottom: 0.5rem;"><i class="fa-solid fa-camera-retro"></i> Client Visit (Hubballi Station)</h5>
+                            <img src="assets/client_visit.jpg" alt="Client Visit" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.25);">
+                        </div>
+                        <div class="usecase-display glass-card" style="text-align: center; padding: 1rem;">
+                            <h5 style="margin-bottom: 0.5rem;"><i class="fa-solid fa-diagram-project"></i> Use Case Diagram</h5>
+                            <img src="assets/usecase_diagram.png" alt="Use Case Diagram" style="max-width: 100%; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.25);">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUBTAB: SYSTEM DESIGN (UML) -->
+                <div class="project-pane" id="proj-design">
+                    <span class="subtab-tag">Structural modeling</span>
+                    <h3>Architectural UML Models & Workflow Sequences</h3>
+
+                    <div class="uml-diagrams-grid" style="margin-bottom: var(--spacing-lg); display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--spacing-md);">
+                        <!-- Use Case Diagram -->
+                        <div class="uml-card glass-card" style="text-align: center;">
+                            <h4>Use Case Actor Scopes</h4>
+                            <div class="uml-img-container" style="padding: 0.5rem; background: rgba(15, 23, 42, 0.4); border-radius: 8px; display: flex; justify-content: center; align-items: center; height: 200px;">
+                                <img src="assets/usecase_diagram.png" alt="Use Case Diagram" style="max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 4px;">
+                            </div>
+                            <button class="btn btn-outline btn-sm zoom-uml" style="margin-top: 0.75rem;"><i class="fa-solid fa-magnifying-glass-plus"></i> Zoom Diagram</button>
+                        </div>
+
+                        <!-- System Context Diagram -->
+                        <div class="uml-card glass-card" style="text-align: center;">
+                            <h4>System Context Model (DFD Level 0)</h4>
+                            <div class="uml-img-container" style="padding: 0.5rem; background: rgba(15, 23, 42, 0.4); border-radius: 8px; display: flex; justify-content: center; align-items: center; height: 200px;">
+                                <img src="assets/context_model.png" alt="System Context Diagram" style="max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 4px;">
+                            </div>
+                            <button class="btn btn-outline btn-sm zoom-uml" style="margin-top: 0.75rem;"><i class="fa-solid fa-magnifying-glass-plus"></i> Zoom Diagram</button>
+                        </div>
+
+                        <!-- UML Class Diagram -->
+                        <div class="uml-card glass-card" style="text-align: center;">
+                            <h4>UML Class Diagram</h4>
+                            <div class="uml-img-container" style="padding: 0.5rem; background: rgba(15, 23, 42, 0.4); border-radius: 8px; display: flex; justify-content: center; align-items: center; height: 200px;">
+                                <img src="assets/class_diagram.png" alt="UML Class Diagram" style="max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 4px;">
+                            </div>
+                            <button class="btn btn-outline btn-sm zoom-uml" style="margin-top: 0.75rem;"><i class="fa-solid fa-magnifying-glass-plus"></i> Zoom Diagram</button>
+                        </div>
+                    </div>
+
+                    <div class="grid-2col">
+                        <div class="context-model-card glass-card">
+                            <h4>Context Model</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">
+                                The Ride-Reserve platform interacts directly with external actors: Passengers (PNR
+                                verification, seat options), Drivers (dashboard status notifications, trip verify PINs),
+                                and Administrators (analytics schedules, delay configurations). The server maps local
+                                timetables against live train arrival reports.
+                            </p>
+                        </div>
+                        <div class="diagram-specifications-card glass-card">
+                            <h4>Activity & Sequence timesteps</h4>
+                            <details class="glass-collapse" style="margin-top: 0.5rem;" open>
+                                <summary>Activity Model: PIN Verification Workflow</summary>
+                                <div class="collapse-content" style="font-size: 0.8rem;">
+                                    <ol style="margin-left: 1rem; display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.75rem;">
+                                        <li>Passenger boards vehicle and provides 4-digit verification code.</li>
+                                        <li>Driver selects "Verify & Start Ride" on allocated rides dashboard.</li>
+                                        <li>Driver inputs PIN (whitespace-tolerant inputs allowed).</li>
+                                        <li>Server runs security transaction check comparing hashes.</li>
+                                        <li>On match, ride transitions status to <code>Active</code> and redirects panels.</li>
+                                    </ol>
+                                    <div style="text-align: center; background: rgba(15, 23, 42, 0.4); padding: 0.5rem; border-radius: 6px;">
+                                        <img src="assets/activity_diagram.png" alt="Activity Diagram: PIN Verification Workflow" style="max-height: 250px; max-width: 100%; object-fit: contain; border-radius: 4px;">
+                                    </div>
+                                </div>
+                            </details>
+                            <details class="glass-collapse" style="margin-top: 0.5rem;">
+                                <summary>Sequence Model: Passenger Timeout Flow</summary>
+                                <div class="collapse-content" style="font-size: 0.8rem;">
+                                    <ol style="margin-left: 1rem; display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.75rem;">
+                                        <li>Passenger creates a booking request -> Server sets <code>pending</code>.</li>
+                                        <li>Frontend begins a 10s polling interval clock ticker.</li>
+                                        <li>At 3 minutes of waiting -> Frontend prints a flashing caution warning.</li>
+                                        <li>At 5 minutes of waiting -> Frontend calls <code>cancelBooking()</code> route.</li>
+                                        <li>Server cancels the session and updates queues. Timeout alert renders.</li>
+                                    </ol>
+                                    <div style="text-align: center; background: rgba(15, 23, 42, 0.4); padding: 0.5rem; border-radius: 6px;">
+                                        <img src="assets/sequence_diagram.png" alt="Sequence Diagram: Booking Lifecycle Sequence" style="max-height: 250px; max-width: 100%; object-fit: contain; border-radius: 4px;">
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUBTAB: IMPLEMENTATION -->
+                <div class="project-pane" id="proj-implementation">
+                    <span class="subtab-tag">Code Integration</span>
+                    <h3>Module-Wise System Deployments & Visual Mockups</h3>
+
+                    <div class="grid-2col" style="margin-bottom: var(--spacing-md);">
+                        <div class="glass-card" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; border-radius: 12px;">
+                            <h4 style="margin: 0; font-size: 0.95rem; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fa-solid fa-folder-tree" style="color: var(--primary);"></i> Monorepo File Architecture
+                            </h4>
+                            <pre style="background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border-color); padding: 0.6rem; border-radius: 8px; font-family: var(--font-code); font-size: 0.65rem; color: var(--text-muted); line-height: 1.35; overflow-x: auto; margin: 0;">Ride-reserve-mern/
+├── apps/
+│   ├── passenger-web/   # React client for PNR & bookings
+│   ├── driver-web/      # Driver acceptance queue
+│   └── server/          # Express REST API & Socket.io server
+├── packages/
+│   ├── database/        # Mongoose database client schemas
+│   └── shared-types/    # Shared TypeScript type signatures
+└── package.json         # Turborepo configurations</pre>
+                            <div class="pane-collapsibles" style="margin-top: 0.25rem;">
+                                <details class="glass-collapse">
+                                    <summary style="font-size: 0.8rem; padding: 0.4rem 0.75rem;">Backend API Architecture</summary>
+                                    <div class="collapse-content" style="font-size: 0.75rem; color: var(--text-muted); padding: 0.6rem 0.85rem;">
+                                        <p>The Express.js routing controller handles platform reservation lifecycle tasks:</p>
+                                        <ul style="margin-left: 1rem; list-style-type: square; margin-top: 0.25rem; display: flex; flex-direction: column; gap: 0.2rem;">
+                                            <li><code>/api/auth/login</code>: Validates driver and admin identity cards.</li>
+                                            <li><code>/api/bookings</code>: Handles passenger requests, allocating ride sequences and scheduling timeouts.</li>
+                                            <li><code>/api/trains</code>: Auto-syncs live timetables.</li>
+                                        </ul>
+                                    </div>
+                                </details>
+                                <details class="glass-collapse" style="margin-top: 0.4rem;">
+                                    <summary style="font-size: 0.8rem; padding: 0.4rem 0.75rem;">Authentication & Security Rules</summary>
+                                    <div class="collapse-content" style="font-size: 0.75rem; color: var(--text-muted); padding: 0.6rem 0.85rem;">
+                                        <p>Database access locks are configured via transaction checks and server middleware:</p>
+                                        <ul style="margin-left: 1rem; list-style-type: square; margin-top: 0.25rem; display: flex; flex-direction: column; gap: 0.2rem;">
+                                            <li><strong>Token Protection:</strong> HTTP requests require header Bearer JWT verification validation.</li>
+                                            <li><strong>Firestore Rules:</strong> Rules check request UID matching resource owner before modifications.</li>
+                                            <li><strong>PIN Verification:</strong> Boarding validation utilizes client-side whitespace cleanup for PIN checks.</li>
+                                        </ul>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                        <div class="screenshots-showcase glass-card" style="padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; border-radius: 12px;">
+                            <h4 style="margin-bottom: 0.75rem;"><i class="fa-solid fa-photo-film"></i> Application Portals</h4>
+                            
+                            <!-- Sub-tabs for screenshots -->
+                            <div style="display: flex; gap: 0.35rem; margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.4rem;">
+                                <button type="button" class="btn btn-sm btn-primary ss-tab-btn" data-ss="ss-passenger" style="padding: 0.25rem 0.5rem; font-size: 0.7rem;">Passenger (3)</button>
+                                <button type="button" class="btn btn-sm btn-outline ss-tab-btn" data-ss="ss-driver" style="padding: 0.25rem 0.5rem; font-size: 0.7rem;">Driver (1)</button>
+                                <button type="button" class="btn btn-sm btn-outline ss-tab-btn" data-ss="ss-admin" style="padding: 0.25rem 0.5rem; font-size: 0.7rem;">Admin (3)</button>
+                            </div>
+                            
+                            <!-- Passenger Screenshots -->
+                            <div class="ss-pane active" id="ss-passenger" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; width: 100%;">
+                                <div class="uml-card" style="margin: 0; padding: 0.15rem; display: flex; flex-direction: column; align-items: center;">
+                                    <img src="assets/passenger_login.png" alt="Passenger Login" style="width: 100%; border-radius: 4px; aspect-ratio: 1.1; object-fit: cover;">
+                                    <span style="font-size: 0.65rem; color: var(--text-muted); display: block; text-align: center; margin-top: 0.2rem; margin-bottom: 0.2rem;">Login Screen</span>
+                                    <button class="btn btn-outline btn-sm zoom-uml" style="padding: 0.1rem 0.3rem; font-size: 0.6rem; line-height: 1;"><i class="fa-solid fa-expand"></i></button>
+                                </div>
+                                <div class="uml-card" style="margin: 0; padding: 0.15rem; display: flex; flex-direction: column; align-items: center;">
+                                    <img src="assets/passenger_booking.png" alt="Passenger Booking" style="width: 100%; border-radius: 4px; aspect-ratio: 1.1; object-fit: cover;">
+                                    <span style="font-size: 0.65rem; color: var(--text-muted); display: block; text-align: center; margin-top: 0.2rem; margin-bottom: 0.2rem;">Booking Panel</span>
+                                    <button class="btn btn-outline btn-sm zoom-uml" style="padding: 0.1rem 0.3rem; font-size: 0.6rem; line-height: 1;"><i class="fa-solid fa-expand"></i></button>
+                                </div>
+                                <div class="uml-card" style="margin: 0; padding: 0.15rem; display: flex; flex-direction: column; align-items: center;">
+                                    <img src="assets/passenger_review.png" alt="Passenger Confirm" style="width: 100%; border-radius: 4px; aspect-ratio: 1.1; object-fit: cover;">
+                                    <span style="font-size: 0.65rem; color: var(--text-muted); display: block; text-align: center; margin-top: 0.2rem; margin-bottom: 0.2rem;">Booking Confirmed</span>
+                                    <button class="btn btn-outline btn-sm zoom-uml" style="padding: 0.1rem 0.3rem; font-size: 0.6rem; line-height: 1;"><i class="fa-solid fa-expand"></i></button>
+                                </div>
+                            </div>
+                            
+                            <!-- Driver Screenshots -->
+                            <div class="ss-pane" id="ss-driver" style="display: none; grid-template-columns: 1fr; gap: 0.35rem; width: 100%;">
+                                <div class="uml-card" style="margin: 0; padding: 0.15rem; display: flex; flex-direction: column; align-items: center;">
+                                    <img src="assets/driver_portal.png" alt="Driver Command Center" style="width: 100%; border-radius: 4px; object-fit: contain; max-height: 120px;">
+                                    <span style="font-size: 0.65rem; color: var(--text-muted); display: block; text-align: center; margin-top: 0.2rem; margin-bottom: 0.2rem;">Operations Queue</span>
+                                    <button class="btn btn-outline btn-sm zoom-uml" style="padding: 0.1rem 0.3rem; font-size: 0.6rem; line-height: 1;"><i class="fa-solid fa-expand"></i></button>
+                                </div>
+                            </div>
+                            
+                            <!-- Admin Screenshots -->
+                            <div class="ss-pane" id="ss-admin" style="display: none; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; width: 100%;">
+                                <div class="uml-card" style="margin: 0; padding: 0.15rem; display: flex; flex-direction: column; align-items: center;">
+                                    <img src="assets/admin_bookings.png" alt="Admin Bookings" style="width: 100%; border-radius: 4px; aspect-ratio: 1.1; object-fit: cover;">
+                                    <span style="font-size: 0.65rem; color: var(--text-muted); display: block; text-align: center; margin-top: 0.2rem; margin-bottom: 0.2rem;">Bookings List</span>
+                                    <button class="btn btn-outline btn-sm zoom-uml" style="padding: 0.1rem 0.3rem; font-size: 0.6rem; line-height: 1;"><i class="fa-solid fa-expand"></i></button>
+                                </div>
+                                <div class="uml-card" style="margin: 0; padding: 0.15rem; display: flex; flex-direction: column; align-items: center;">
+                                    <img src="assets/admin_drivers.png" alt="Admin Drivers" style="width: 100%; border-radius: 4px; aspect-ratio: 1.1; object-fit: cover;">
+                                    <span style="font-size: 0.65rem; color: var(--text-muted); display: block; text-align: center; margin-top: 0.2rem; margin-bottom: 0.2rem;">Driver Control</span>
+                                    <button class="btn btn-outline btn-sm zoom-uml" style="padding: 0.1rem 0.3rem; font-size: 0.6rem; line-height: 1;"><i class="fa-solid fa-expand"></i></button>
+                                </div>
+                                <div class="uml-card" style="margin: 0; padding: 0.15rem; display: flex; flex-direction: column; align-items: center;">
+                                    <img src="assets/admin_analytics.png" alt="Admin Analytics" style="width: 100%; border-radius: 4px; aspect-ratio: 1.1; object-fit: cover;">
+                                    <span style="font-size: 0.65rem; color: var(--text-muted); display: block; text-align: center; margin-top: 0.2rem; margin-bottom: 0.2rem;">Mobility Analytics</span>
+                                    <button class="btn btn-outline btn-sm zoom-uml" style="padding: 0.1rem 0.3rem; font-size: 0.6rem; line-height: 1;"><i class="fa-solid fa-expand"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2col">
+                        <div class="action-links glass-card"
+                            style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.75rem; text-align: center;">
+                            <i class="fa-brands fa-github-alt" style="font-size: 2.2rem; color: #fff;"></i>
+                            <h5>GitHub Code Repository</h5>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Access project code repository.</p>
+                            <a href="https://github.com/aayushkrrai/Ride-reserve-mern" class="btn btn-outline btn-sm" target="_blank"><i class="fa-brands fa-github"></i> View Repository</a>
+                        </div>
+                        <div class="demo-recording-box">
+                            <div class="video-player-container" style="width: 100%; max-width: 440px; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); border-radius: 14px; padding: 0.5rem; box-shadow: var(--shadow-sm); backdrop-filter: blur(10px);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.25rem 0.5rem 0.5rem 0.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.05); margin-bottom: 0.5rem;">
+                                    <span style="font-size: 0.8rem; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 0.5rem;">
+                                        <i class="fa-solid fa-circle-play" style="color: var(--cyan);"></i>
+                                        SmartBOV System Demo
+                                    </span>
+                                    <span class="badge" style="background: rgba(6, 182, 212, 0.1); border: 1px solid var(--cyan); color: var(--cyan); padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.6rem; font-family: var(--font-code);">MP4</span>
+                                </div>
+                                <video src="assets/Recording 2026-06-04 211225.mp4" controls style="width: 100%; border-radius: 8px; display: block; outline: none; background: #000; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); aspect-ratio: 16/9; object-fit: contain;"></video>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUBTAB: TESTING & DEVOPS -->
+                <div class="project-pane" id="proj-testing">
+                    <div class="grid-2col">
+                        <div class="testing-suite-card">
+                            <span class="subtab-tag">Quality Assurance</span>
+                            <h3>Automated Verification Pipeline</h3>
+                            <p>Verify software components with our unified test runner interface below.</p>
+
+                            <div class="test-runner-panel glass-card" style="margin-bottom: var(--spacing-sm);">
+                                <div class="runner-header">
+                                    <span class="runner-title"><i class="fa-solid fa-microchip"></i> Jest Suite
+                                        Panel</span>
+                                    <button class="btn btn-primary btn-sm" id="run-tests-btn">Run Test Suite</button>
+                                </div>
+                                <div class="runner-body" id="test-results-log" style="height: 120px;">
+                                    <p class="test-neutral">Test runner offline. Click button to initialize Jest
+                                        execution...</p>
+                                </div>
+                            </div>
+
+                            <div class="test-metrics-grid">
+                                <div class="metric-mini-card">
+                                    <span class="metric-num text-cyan" id="metric-pass">--</span>
+                                    <span class="metric-lbl">Passed</span>
+                                </div>
+                                <div class="metric-mini-card">
+                                    <span class="metric-num text-purple" id="metric-fail">--</span>
+                                    <span class="metric-lbl">Failed</span>
+                                </div>
+                                <div class="metric-mini-card">
+                                    <span class="metric-num" id="metric-time">--</span>
+                                    <span class="metric-lbl">Duration</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="devops-cert-card">
+                            <span class="subtab-tag">DevOps & Deployment</span>
+                            <h3>DevOps Certification & CI</h3>
+                            <div class="cert-display-card glass-card" style="padding: 0.5rem; text-align: center; margin-top: 0.5rem; margin-bottom: 0.75rem;">
+                                <img src="assets/devops_cert.jpg" alt="DevOps Essentials Certification" style="max-height: 150px; max-width: 100%; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+                            </div>
+                            <div class="devops-reflection">
+                                <h5>CI Pipeline & Deployment Reflections</h5>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">
+                                    Configured Jest unit assertions and automatic typecheckers inside our GitHub Actions
+                                    workflows to block deployment merges if tests fail. Local Firebase fallbacks allow
+                                    continuous offline testing.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="separator" style="margin: 1.5rem 0;">
+
+                    <div class="test-cases-table-section">
+                        <h3>Test Plan & Test Scenarios</h3>
+                        <table
+                            style="width: 100%; border-collapse: collapse; margin-top: var(--spacing-sm); font-size: 0.85rem;">
+                            <thead>
+                                <tr
+                                    style="background: rgba(255,255,255,0.02); text-align: left; border-bottom: 1px solid var(--border-color);">
+                                    <th style="padding: 0.5rem;">Test Case</th>
+                                    <th style="padding: 0.5rem;">Functional Scope</th>
+                                    <th style="padding: 0.5rem;">Expected Output</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.5rem; color: #fff;">Whitespace PIN Tolerances</td>
+                                    <td style="padding: 0.5rem; color: var(--text-muted);">Verify 4-digit check strips
+                                        leading/trailing blank inputs.</td>
+                                    <td style="padding: 0.5rem; color: var(--text-muted);">PIN validates correctly and
+                                        transitions status to Active.</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.5rem; color: #fff;">Driver Dismiss View</td>
+                                    <td style="padding: 0.5rem; color: var(--text-muted);">Verify clicking "Dismiss"
+                                        filter removes card locally.</td>
+                                    <td style="padding: 0.5rem; color: var(--text-muted);">Request hidden from current
+                                        driver queue; visible to colleagues.</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.5rem; color: #fff;">Colleague Activity Lock</td>
+                                    <td style="padding: 0.5rem; color: var(--text-muted);">Check if driver accepts, card
+                                        locks grayed-out elsewhere.</td>
+                                    <td style="padding: 0.5rem; color: var(--text-muted);">Cards display: "Locked:
+                                        Accepted by Driver X" in real-time.</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0.5rem; color: #fff;">Live Wait Timeout</td>
+                                    <td style="padding: 0.5rem; color: var(--text-muted);">Wait time exceeds 3 mins
+                                        (alert) and 5 mins (timeout).</td>
+                                    <td style="padding: 0.5rem; color: var(--text-muted);">Booking triggers automatic
+                                        cancel and renders alert modal.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SUBTAB: REFLECTIONS -->
+                <div class="project-pane" id="proj-reflection">
+                    <span class="subtab-tag">Self Evaluation</span>
+                    <h3>Final Project Review & Collaboration Summary</h3>
+
+                    <div class="reflections-grid">
+                        <div class="ref-card glass-card">
+                            <div class="ref-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                            <h4>Learning Outcomes</h4>
+                            <p>Learned end-to-end Requirements Engineering to establish structural needs across
+                                Passenger, Driver, and Admin portals. Applied agile principles to iteratively roll out
+                                booking rules and verify types.</p>
+                        </div>
+                        <div class="ref-card glass-card">
+                            <div class="ref-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <h4>Challenges Solved</h4>
+                            <p>Addressed driver queue clutter with userId dismiss arrays. Resolved race-condition
+                                conflicts using Firebase client card locks, and handled infinite spinner waits via
+                                client timeouts.</p>
+                        </div>
+                        <div class="ref-card glass-card">
+                            <div class="ref-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <h4>Skills Gained</h4>
+                            <p>Hands-on experience in React functional hooks, Express validation middleware, Firestore
+                                transaction updates, GitHub Actions testing workflows, and Socket.IO real-time location
+                                mapping.</p>
+                        </div>
+                        <div class="ref-card glass-card">
+                            <div class="ref-icon"><i class="fa-solid fa-people-group"></i></div>
+                            <h4>Team Collaboration</h4>
+                            <p>Divided tasks clearly across team members (sprint architectural schemas, front/back
+                                gateways, CI runner scripts) and used standup checkins to maintain progress velocity.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: CONTACT -->
+        <section id="contact" class="content-section">
+            <div class="section-header">
+                <span class="section-tag">Reach out</span>
+                <h2 class="section-title">Get In Touch</h2>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info glass-card">
+                    <h3>Contact Information</h3>
+                    <p>If you have any questions about this academic portfolio, please get in touch.</p>
+
+                    <div class="info-list">
+                        <div class="info-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <h5>Email</h5>
+                                <a href="mailto:01fe24bcs223@kletech.ac.in">01fe24bcs223@kletech.ac.in</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="references-block">
+                        <h4>References</h4>
+                        <ol class="ref-list">
+                            <li>[1] Course Material: Web Technologies & Software Engineering, Department of Computer
+                                Science.</li>
+                            <li>[2] MDN Web Docs: CSS Grid Layout and JavaScript Event Loop.</li>
+                            <li>[3] Express.js Documentation: Routing and Error Middleware Structures.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="contact-form-card glass-card">
+                    <h3>Send Message</h3>
+                    <form id="contact-form" novalidate>
+                        <div class="form-group">
+                            <label for="form-name">Name</label>
+                            <input type="text" id="form-name" placeholder="John Doe" required>
+                            <span class="error-msg" id="name-error">Name is required</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="form-email">Email</label>
+                            <input type="email" id="form-email" placeholder="john@example.com" required>
+                            <span class="error-msg" id="email-error">Enter a valid email address</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="form-message">Message</label>
+                            <textarea id="form-message" rows="5" placeholder="Your message here..." required></textarea>
+                            <span class="error-msg" id="message-error">Message cannot be empty</span>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-full">Send Message <i
+                                class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Aayush Kumar Rai. All rights reserved. Created for WT & SE Portfolio Evaluations.</p>
+        </footer>
+
+    </main>
+
+    <!-- Modal Popup for Zoomed UML Diagrams -->
+    <div class="modal" id="umlModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-wrapper glass-card">
+            <div class="modal-header">
+                <h4 id="modalTitle">Diagram Preview</h4>
+                <button class="modal-close-btn" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Large SVG gets cloned here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notification alert -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Movie Search Simulator | Assignment 4</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --bg-base: #060b13;
+            --bg-card: rgba(13, 20, 35, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --primary: #06b6d4;
+            --primary-glow: rgba(6, 182, 212, 0.15);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --gold: #f59e0b;
+            --font-main: 'Outfit', sans-serif;
+            --font-code: 'Fira Code', monospace;
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .back-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #22d3ee;
+            transform: translateX(-2px);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tech-badge {
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .desc-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: -0.5rem;
+        }
+
+        /* Search Section */
+        .search-container {
+            position: relative;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            padding: 0.2rem 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .search-container:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-glow);
+        }
+
+        .search-icon {
+            color: var(--text-muted);
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .search-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 0.8rem 0;
+            color: #fff;
+            font-family: var(--font-main);
+            font-size: 1rem;
+        }
+
+        .spinner {
+            color: var(--primary);
+            font-size: 1.1rem;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Debounce & Logs Monitor */
+        .monitor-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.85rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #94a3b8;
+        }
+
+        .status-dot.active {
+            background: var(--primary);
+            box-shadow: 0 0 8px var(--primary);
+        }
+
+        .status-dot.typing {
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold);
+        }
+
+        .state-log {
+            font-family: var(--font-code);
+            font-size: 0.75rem;
+            background: #02040a;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            color: var(--primary);
+            border: 1px solid rgba(255,255,255,0.03);
+            flex: 1;
+            text-align: right;
+            min-width: 250px;
+        }
+
+        /* Movies Grid */
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .movie-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            transition: all 0.25s ease;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(6, 182, 212, 0.2);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+        }
+
+        .movie-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .movie-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .movie-rating {
+            font-weight: 600;
+            color: var(--gold);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .movie-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            color: var(--text-muted);
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .tag.genre {
+            background: rgba(6, 182, 212, 0.05);
+            border-color: rgba(6, 182, 212, 0.12);
+            color: var(--primary);
+        }
+
+        .movie-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+            flex: 1;
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--bg-card);
+            border: 1px dashed var(--border-color);
+            border-radius: 16px;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div>
+                <a href="/index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Main Portfolio</a>
+                <h1 style="margin-top: 0.5rem;">React Movie Search</h1>
+                <p class="desc-text" style="margin-top: 0.25rem;">A Single Page App simulator using hooks to showcase state updates and a 500ms keystroke debounce logic.</p>
+            </div>
+            <span class="tech-badge"><i class="fa-brands fa-react"></i> React SPA Simulator</span>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="search-input" class="search-input" placeholder="Search movies by title or genre (e.g., Sci-Fi, Action, Gladiator)...">
+            <i class="fa-solid fa-circle-notch spinner" id="search-spinner"></i>
+        </div>
+
+        <!-- Monitor Bar -->
+        <div class="monitor-bar">
+            <span class="status-badge" id="search-status">
+                <span class="status-dot active"></span>
+                <span>Active</span>
+            </span>
+            <div class="state-log" id="state-logger">
+                React state: query="" | debouncedQuery=""
+            </div>
+        </div>
+
+        <!-- Grid -->
+        <div class="movies-grid" id="movies-container">
+            <!-- Dynamic Movie Cards -->
+        </div>
+    </div>
+
+    <script>
+        const MOVIE_DATABASE = [
+            { id: 1, title: 'Inception', year: 2010, genre: 'Sci-Fi', rating: 8.8, desc: 'A thief who steals corporate secrets through the use of dream-sharing technology.' },
+            { id: 2, title: 'Interstellar', year: 2014, genre: 'Sci-Fi', rating: 8.6, desc: 'A team of explorers travel through a wormhole in space in an attempt to ensure humanity\'s survival.' },
+            { id: 3, title: 'The Dark Knight', year: 2008, genre: 'Action', rating: 9.0, desc: 'When the menace known as the Joker wreaks havoc and chaos on the people of Gotham.' },
+            { id: 4, title: 'The Matrix', year: 1999, genre: 'Sci-Fi', rating: 8.7, desc: 'A computer hacker learns from mysterious rebels about the true nature of his reality.' },
+            { id: 5, title: 'Memento', year: 2000, genre: 'Mystery', rating: 8.4, desc: 'A man with short-term memory loss attempts to track down his wife\'s murderer.' },
+            { id: 6, title: 'Gladiator', year: 2000, genre: 'Action', rating: 8.5, desc: 'A former Roman General sets out to exact vengeance against the corrupt emperor.' }
+        ];
+
+        let query = '';
+        let debouncedQuery = '';
+        let debounceTimer = null;
+
+        const searchInput = document.getElementById('search-input');
+        const searchSpinner = document.getElementById('search-spinner');
+        const searchStatus = document.getElementById('search-status');
+        const stateLogger = document.getElementById('state-logger');
+        const moviesContainer = document.getElementById('movies-container');
+
+        // Render Movie Grid
+        function renderMovies(searchStr) {
+            const filtered = MOVIE_DATABASE.filter(movie => {
+                const term = searchStr.trim().toLowerCase();
+                if (!term) return true;
+                return movie.title.toLowerCase().includes(term) || movie.genre.toLowerCase().includes(term);
+            });
+
+            if (filtered.length === 0) {
+                moviesContainer.innerHTML = `
+                    <div class="no-results">
+                        <i class="fa-solid fa-film fa-3x" style="color: var(--text-muted); opacity: 0.5;"></i>
+                        <div>
+                            <p style="font-weight: 600; color: #fff; font-size: 1.1rem; margin-bottom: 0.2rem;">No Movies Found</p>
+                            <p style="font-size: 0.9rem;">No titles or genres match "${searchStr}"</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            moviesContainer.innerHTML = '';
+            filtered.forEach(movie => {
+                const card = document.createElement('div');
+                card.className = 'movie-card';
+                card.innerHTML = `
+                    <div class="movie-header">
+                        <h3 class="movie-title">${escapeHTML(movie.title)}</h3>
+                        <span class="movie-rating"><i class="fa-solid fa-star"></i> ${movie.rating}</span>
+                    </div>
+                    <div class="movie-tags">
+                        <span class="tag genre">${escapeHTML(movie.genre)}</span>
+                        <span class="tag">${movie.year}</span>
+                    </div>
+                    <p class="movie-desc">${escapeHTML(movie.desc)}</p>
+                `;
+                moviesContainer.appendChild(card);
+            });
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        function updateStateLog() {
+            stateLogger.innerHTML = `React state: query="${query}" | debouncedQuery="${debouncedQuery}"`;
+        }
+
+        // Handle typing events
+        searchInput.addEventListener('input', (e) => {
+            query = e.target.value;
+            updateStateLog();
+
+            // React effect simulation: Set typing status and display spinner
+            searchStatus.innerHTML = `
+                <span class="status-dot typing"></span>
+                <span style="color: var(--gold); font-weight: 500;">Typing... Waiting (500ms)</span>
+            `;
+            searchSpinner.style.display = 'block';
+
+            // Clear previous timeout
+            clearTimeout(debounceTimer);
+
+            // Set new debounce timeout
+            debounceTimer = setTimeout(() => {
+                debouncedQuery = query;
+                updateStateLog();
+                
+                // Done loading
+                searchSpinner.style.display = 'none';
+                searchStatus.innerHTML = `
+                    <span class="status-dot active"></span>
+                    <span>Query Completed</span>
+                `;
+
+                // Render movies based on debounced query
+                renderMovies(debouncedQuery);
+            }, 500);
+        });
+
+        // Initialize grid
+        renderMovies('');
+    </script>
+</body>
+</html>
